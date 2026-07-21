@@ -193,12 +193,19 @@
       <div class="topbar-stat"><span class="topbar-stat-value" id="live-blocked">1,239</span><span class="topbar-stat-label">Blocked Today</span></div>
       <div class="topbar-stat"><span class="topbar-stat-value" id="live-agents" style="color:#10b981">7/7</span><span class="topbar-stat-label">Agents Online</span></div>
       <div class="datetime-display" id="datetime-display"></div>
-      <div class="topbar-avatar-wrap" style="display:flex; align-items:center; gap:10px;">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="avatar" aria-label="Officer AK Sharma">AKS</div>
-          <div class="avatar-role">Sr. Analyst</div>
+      
+      <div class="dropdown-wrapper">
+        <div class="topbar-avatar-wrap" tabindex="0">
+          <div class="avatar" aria-label="Officer Profile">AKS</div>
+          <div class="avatar-info">
+            <div class="avatar-name">A.K. Sharma</div>
+            <div class="avatar-role">Sr. Analyst</div>
+          </div>
+          <div class="avatar-chevron">▼</div>
         </div>
-        <button onclick="logout()" class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; border-color: var(--accent-red); color: var(--accent-red); border-radius: 4px;" title="Logout">Logout</button>
+        <div class="dropdown-menu">
+          <button onclick="logout()" class="dropdown-item text-danger">⏻ Secure Logout</button>
+        </div>
       </div>
     </div>
   </header>
@@ -1590,6 +1597,32 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ⚙️ AI SETTINGS ⚙️ -->
+    <section class="tab-panel" id="panel-ai-settings" aria-label="AI Settings">
+      <div class="panel-header">
+        <h1>Global AI Settings</h1>
+      </div>
+      <div class="card" style="max-width: 600px; margin: 0 auto; margin-top: 20px;">
+        <h2>Active LLM Provider Configuration</h2>
+        <p class="card-desc">Configure the primary LLM provider used by all autonomous agents (Threat Engine, Officer Copilot, Fusion, Prediction). Automatic failover (AutoCascade) is highly recommended for production.</p>
+        
+        <div class="form-group" style="margin-top: 24px;">
+          <label for="settings-provider-select">Select Active Provider</label>
+          <select id="settings-provider-select" class="form-control" style="padding: 12px; font-size: 14px;">
+            <option value="AutoCascade">AutoCascade (Primary: Gemini, Fallback: OpenAI)</option>
+            <option value="Gemini">Google Gemini Pro 1.5</option>
+            <option value="OpenAI">OpenAI GPT-4o</option>
+            <option value="OfflineDemo">Offline / Demo Mode</option>
+          </select>
+        </div>
+        
+        <div style="margin-top: 30px; display: flex; justify-content: flex-end; gap: 12px;">
+          <button class="btn btn-primary" onclick="saveAIProvider()">Save Configuration</button>
+        </div>
+        <div id="settings-save-msg" style="display:none; color: var(--accent-green); margin-top:10px; font-size:12px; text-align:right;">Configuration saved successfully!</div>
       </div>
     </section>
 

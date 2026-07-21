@@ -3,7 +3,6 @@
    DRISHTI v4.1
    ============================================================ */
 
-const AM_API = 'http://127.0.0.1:3000/api/admin';
 let amLatencyChart, amReqChart, amAiChart;
 let amAuditPage = 1, amAuditTotal = 0, amAuditSearch = '', amAuditModule = '', amAuditSeverity = '';
 let amPollTimer = null;
@@ -20,6 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
     tryLoad(15);
   }
 });
+
+function getAmApi() {
+  return window.API_URL ? `${window.API_URL}/admin` : 'http://127.0.0.1:3000/api/admin';
+}
 
 function amToken() {
   return localStorage.getItem('drishti_token') || '';
@@ -70,6 +73,7 @@ function amInitCharts() {
 }
 
 function amUpdateCharts(data) {
+  if (!data || !data.latencyTrend) return;
   const labels = data.latencyTrend.map(p => p.label);
 
   if (amLatencyChart) {
@@ -87,8 +91,8 @@ function amUpdateCharts(data) {
 
   if (amAiChart) {
     amAiChart.data.labels = labels;
-    const successRate = data.aiSuccessRate;
-    const fallbackRate = data.fallbackRate;
+    const successRate = data.aiSuccessRate || 0;
+    const fallbackRate = data.fallbackRate || 0;
     amAiChart.data.datasets[0].data = labels.map(() => +(successRate + (Math.random() - 0.5) * 1).toFixed(1));
     amAiChart.data.datasets[1].data = labels.map(() => +(fallbackRate + (Math.random() - 0.5) * 0.5).toFixed(1));
     amAiChart.update();
@@ -98,35 +102,36 @@ function amUpdateCharts(data) {
 // ── Dashboard ─────────────────────────────────────────────────────────
 async function amLoadDashboard() {
   try {
-    const res = await fetch(`${AM_API}/dashboard`, { headers: amHeaders() });
+    const res = await fetch(`${getAmApi()}/dashboard`, { headers: amHeaders() });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     const d = json.data;
+    if (!d || !d.stats) return;
 
-    // KPIs
-    document.getElementById('am-stat-users').textContent       = d.stats.activeUsers;
-    document.getElementById('am-stat-reqs').textContent        = d.stats.requestsToday.toLocaleString();
-    document.getElementById('am-stat-alerts').textContent      = d.stats.alertsToday;
-    document.getElementById('am-stat-preds').textContent       = d.stats.predictionRuns;
-    document.getElementById('am-stat-threats').textContent     = d.stats.threatScans;
-    document.getElementById('am-stat-arrests').textContent     = d.stats.digitalArrestScans;
-    document.getElementById('am-stat-counterfeit').textContent = d.stats.counterfeitScans;
-    document.getElementById('am-stat-geo').textContent         = d.stats.geoQueries;
-    document.getElementById('am-stat-fraud').textContent       = d.stats.fraudGraphQueries;
+    // KPIs with fallback to 0
+    document.getElementById('am-stat-users').textContent       = d.stats.activeUsers || 0;
+    document.getElementById('am-stat-reqs').textContent        = (d.stats.requestsToday || 0).toLocaleString();
+    document.getElementById('am-stat-alerts').textContent      = d.stats.alertsToday || 0;
+    document.getElementById('am-stat-preds').textContent       = d.stats.predictionRuns || 0;
+    document.getElementById('am-stat-threats').textContent     = d.stats.threatScans || 0;
+    document.getElementById('am-stat-arrests').textContent     = d.stats.digitalArrestScans || 0;
+    document.getElementById('am-stat-counterfeit').textContent = d.stats.counterfeitScans || 0;
+    document.getElementById('am-stat-geo').textContent         = d.stats.geoQueries || 0;
+    document.getElementById('am-stat-fraud').textContent       = d.stats.fraudGraphQueries || 0;
 
     // System resources
-    const cpu = parseFloat(d.system.cpuUsage);
-    const mem = parseFloat(d.system.memUsage);
+    const cpu = parseFloat(d.system?.cpuUsage || 0);
+    const mem = parseFloat(d.system?.memUsage || 0);
     amSetBar('am-cpu-bar', 'am-cpu-val', Math.min(cpu * 10, 100), cpu.toFixed(1) + '%');
     amSetBar('am-mem-bar', 'am-mem-val', mem, mem + '%');
-    amSetBar('am-ai-bar', 'am-ai-val', d.aiSuccessRate, d.aiSuccessRate + '%');
-    amSetBar('am-fall-bar', 'am-fall-val', d.fallbackRate * 10, d.fallbackRate.toFixed(1) + '%');
+    amSetBar('am-ai-bar', 'am-ai-val', d.aiSuccessRate || 0, (d.aiSuccessRate || 0) + '%');
+    amSetBar('am-fall-bar', 'am-fall-val', (d.fallbackRate || 0) * 10, (d.fallbackRate || 0).toFixed(1) + '%');
 
-    const uptimeSec = d.system.uptime;
+    const uptimeSec = d.system?.uptime || 0;
     const h = Math.floor(uptimeSec / 3600), m = Math.floor((uptimeSec % 3600) / 60);
-    document.getElementById('am-node-ver').textContent  = d.system.nodeVersion;
+    document.getElementById('am-node-ver').textContent  = d.system?.nodeVersion || 'N/A';
     document.getElementById('am-uptime').textContent    = `${h}h ${m}m`;
-    document.getElementById('am-audit-today').textContent = d.stats.auditEventsToday;
+    document.getElementById('am-audit-today').textContent = d.stats.auditEventsToday || 0;
 
     amUpdateCharts(d);
   } catch (e) {
@@ -144,7 +149,7 @@ function amSetBar(barId, valId, pct, label) {
 // ── System Health ─────────────────────────────────────────────────────
 async function amLoadHealth() {
   try {
-    const res = await fetch(`${AM_API}/system`, { headers: amHeaders() });
+    const res = await fetch(`${getAmApi()}/system`, { headers: amHeaders() });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     renderHealth(json.data);
@@ -155,11 +160,12 @@ async function amLoadHealth() {
 
 function renderHealth(health) {
   const grid = document.getElementById('am-health-grid');
-  if (!grid) return;
+  if (!grid || !health) return;
   grid.innerHTML = '';
 
   const now = new Date();
-  document.getElementById('am-last-hb').textContent = `Last heartbeat: ${now.toLocaleTimeString('en-IN')}`;
+  const hbEl = document.getElementById('am-last-hb');
+  if(hbEl) hbEl.textContent = `Last heartbeat: ${now.toLocaleTimeString('en-IN')}`;
 
   health.forEach(h => {
     const cls = h.status === 'healthy' ? 'ok' : h.status === 'degraded' ? 'warn' : 'crit';
@@ -181,7 +187,7 @@ function renderHealth(health) {
 // ── AI Providers ──────────────────────────────────────────────────────
 async function amLoadProviders() {
   try {
-    const res = await fetch(`${AM_API}/providers`, { headers: amHeaders() });
+    const res = await fetch(`${getAmApi()}/providers`, { headers: amHeaders() });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     renderProviders(json.data);
@@ -192,7 +198,7 @@ async function amLoadProviders() {
 
 function renderProviders(providers) {
   const list = document.getElementById('am-providers-list');
-  if (!list) return;
+  if (!list || !providers) return;
   list.innerHTML = '';
 
   const icons = { Gemini: '🧠', OpenAI: '🤖', OfflineDemo: '💾', AutoCascade: '⚡' };
@@ -207,8 +213,8 @@ function renderProviders(providers) {
         <div class="am-prov-meta">
           <span>Latency: <b>${p.averageLatency}ms</b></span>
           <span>Success: <b>${p.successRate.toFixed(1)}%</b></span>
-          <span>Today: <b>${p.requestsToday}</b> req</span>
-          <span>Fallbacks: <b>${p.fallbackCount}</b></span>
+          <span>Today: <b>${p.requestsToday || 0}</b> req</span>
+          <span>Fallbacks: <b>${p.fallbackCount || 0}</b></span>
         </div>
         <div class="am-prov-bar-wrap">
           <div class="am-prov-bar"><div class="am-prov-fill" style="width:${avail}%;background:${p.isActive ? '#10b981' : '#ef4444'}"></div></div>
@@ -230,7 +236,7 @@ async function amLoadAudit() {
       ...(amAuditModule   && { module: amAuditModule }),
       ...(amAuditSeverity && { severity: amAuditSeverity })
     });
-    const res = await fetch(`${AM_API}/audit?${params}`, { headers: amHeaders() });
+    const res = await fetch(`${getAmApi()}/audit?${params}`, { headers: amHeaders() });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const json = await res.json();
     renderAuditLog(json.data, json.total, json.pages);
@@ -240,13 +246,13 @@ async function amLoadAudit() {
 }
 
 function renderAuditLog(logs, total, pages) {
-  amAuditTotal = total;
+  amAuditTotal = total || 0;
   const tbody = document.getElementById('am-audit-body');
   const count = document.getElementById('am-audit-count');
   const pageInfo = document.getElementById('am-page-info');
   if (!tbody) return;
 
-  if (count)    count.textContent = `${total} records`;
+  if (count)    count.textContent = `${total || 0} records`;
   if (pageInfo) pageInfo.textContent = `Page ${amAuditPage} of ${pages || 1}`;
 
   if (!logs || logs.length === 0) {
@@ -293,7 +299,7 @@ window.amRunHealthCheck = async function() {
   const btn = document.querySelector('#panel-ai-monitor .btn-primary');
   if (btn) { btn.textContent = '⏳ Running…'; btn.disabled = true; }
   try {
-    const res = await fetch(`${AM_API}/healthcheck`, { method: 'POST', headers: amHeaders() });
+    const res = await fetch(`${getAmApi()}/healthcheck`, { method: 'POST', headers: amHeaders() });
     const json = await res.json();
     showToast(`Health check complete — ${json.data?.healthy}/${json.data?.components} healthy in ${json.data?.elapsed}ms`, 'success');
     await amLoadHealth();
@@ -309,8 +315,8 @@ window.amRunHealthCheck = async function() {
 window.amExport = async function(format) {
   const type = document.getElementById('am-audit-module')?.value ? 'audit' : 'audit';
   const url = format === 'csv'
-    ? `${AM_API}/export/csv?type=${type}`
-    : `${AM_API}/export/pdf`;
+    ? `${getAmApi()}/export/csv?type=${type}`
+    : `${getAmApi()}/export/pdf`;
   try {
     const res = await fetch(url, { headers: amHeaders() });
     if (!res.ok) throw new Error('Export failed');
@@ -331,9 +337,12 @@ function amStartPolling() {
   if (amPollTimer) return;
   amPollTimer = setInterval(() => {
     const panel = document.getElementById('panel-ai-monitor');
-    if (panel && !panel.classList.contains('hidden')) {
+    // Check if panel is actively shown
+    if (panel && panel.classList.contains('active')) {
       amLoadDashboard();
       amLoadHealth();
     }
   }, 15000); // refresh every 15s
 }
+
+

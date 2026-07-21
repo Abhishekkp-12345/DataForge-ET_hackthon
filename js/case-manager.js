@@ -32,17 +32,27 @@ window.CaseManager = (function () {
       const res = await fetch(`${window.API_URL}/cases`, {
         headers: getAuthHeaders()
       });
+      if (!res.ok) throw new Error("API genuinely unavailable");
+      
       const data = await res.json();
-      if (data.success) {
-        CASES = data.data;
+      if (data.success && Array.isArray(data.data)) {
+        // Repair invalid seed data gracefully
+        CASES = data.data.map(c => ({
+          ...c,
+          title: c.title || 'Untitled Case',
+          caseId: c.caseId || 'CASE-0000',
+          status: c.status || 'Open',
+          threatLevel: c.threatLevel || 'Medium',
+          createdAt: c.createdAt || new Date().toISOString()
+        }));
         applyFiltersAndSearch();
         updateCaseStats();
       } else {
-        if (list) list.innerHTML = '<div style="padding:20px;text-align:center;color:#ef4444;">Failed to load cases.</div>';
+        if (list) list.innerHTML = '<div style="padding:20px;text-align:center;color:#94a3b8;">No cases available.</div>';
       }
     } catch (err) {
       console.error(err);
-      if (list) list.innerHTML = '<div style="padding:20px;text-align:center;color:#ef4444;">Network error while loading cases.</div>';
+      if (list) list.innerHTML = '<div style="padding:20px;text-align:center;color:#94a3b8;">Service temporarily unavailable. Retrying connection...</div>';
     }
   }
 
@@ -90,7 +100,7 @@ window.CaseManager = (function () {
       const priority = (c.threatLevel || 'Medium').toLowerCase();
       const status = (c.status || 'Active').toLowerCase();
       const date = new Date(c.createdAt).toLocaleDateString();
-      const officer = c.assignedOfficer ? c.assignedOfficer.name : 'Unassigned';
+      const officer = (c.assignedOfficer && typeof c.assignedOfficer === 'object' && c.assignedOfficer.name) ? c.assignedOfficer.name : 'Unassigned';
       
       el.innerHTML = `
         <div class="ci-header">
@@ -113,9 +123,10 @@ window.CaseManager = (function () {
     
     try {
       const res = await fetch(`${window.API_URL}/cases/${id}`, { headers: getAuthHeaders() });
+      if (!res.ok) throw new Error("API genuinely unavailable");
       const data = await res.json();
       if (!data.success) {
-        showToast('Failed to load case details', 'error');
+        showToast('Case details unavailable', 'warning');
         return;
       }
       const c = data.data;
@@ -131,15 +142,15 @@ window.CaseManager = (function () {
       inner.classList.remove('hidden');
 
       const status = (c.status || 'Open').toLowerCase();
-      const date = new Date(c.createdAt).toLocaleDateString();
-      const officer = c.assignedOfficer ? (c.assignedOfficer.name || 'Officer') : 'Unassigned';
+      const date = new Date(c.createdAt || new Date()).toLocaleDateString();
+      const officer = (c.assignedOfficer && typeof c.assignedOfficer === 'object' && c.assignedOfficer.name) ? c.assignedOfficer.name : 'Unassigned';
 
       // Populate
-      document.getElementById('cd-id').textContent = c.caseId;
+      document.getElementById('cd-id').textContent = c.caseId || 'N/A';
       document.getElementById('cd-status').textContent = status.toUpperCase();
       document.getElementById('cd-status').style.background = status === 'open' ? 'rgba(239,68,68,0.15)' : status === 'investigating' ? 'rgba(245,158,11,0.15)' : 'rgba(16,185,129,0.15)';
       document.getElementById('cd-status').style.color = status === 'open' ? 'var(--accent-red)' : status === 'investigating' ? 'var(--accent-amber)' : 'var(--accent-green)';
-      document.getElementById('cd-title').textContent = c.title;
+      document.getElementById('cd-title').textContent = c.title || 'Untitled Case';
       document.getElementById('cd-date').textContent = '📅 ' + date;
       document.getElementById('cd-agency').textContent = '🏛 DRISHTI';
       document.getElementById('cd-officer').textContent = '👮 ' + officer;

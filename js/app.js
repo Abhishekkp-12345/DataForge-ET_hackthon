@@ -190,13 +190,18 @@ window.switchTab = function(tabId, btn) {
 
   // Lazy-init modules
   if (tabId === 'graph'    && !window._graphInit)   { initFraudGraph();  window._graphInit = true; }
-  if (tabId === 'geo'      && !window._geoInit)     { initGeoMap();      window._geoInit = true; }
+  if (tabId === 'geo') {
+    if (!window._geoInit) { initGeoMap(); window._geoInit = true; }
+    // Fix Leaflet resize bug when tab becomes visible
+    setTimeout(() => { if (window.geoMap && typeof window.geoMap.invalidateSize === 'function') window.geoMap.invalidateSize(); }, 300);
+  }
   if (tabId === 'currency' && !window._ficnInit)    { initFICNCharts();  window._ficnInit = true; }
   if (tabId === 'fusion'   && !window._fusionInit)  { window._fusionInit = true; }
   if (tabId === 'predict'  && !window._predictInit) { window._predictInit = true; }
   if (tabId === 'cases'    && !window._casesInit)   { window._casesInit = true; }
   if (tabId === 'threat'   && !window._threatInit)  { window._threatInit = true; if(window.initThreatEngine) initThreatEngine(); }
   if (tabId === 'copilot'  && !window._copilotInit) { window._copilotInit = true; if(window.initCopilot) initCopilot(); }
+  if (tabId === 'ai-settings' && !window._aiSettingsInit) { window._aiSettingsInit = true; if(window.fetchAIMetrics) window.fetchAIMetrics(); }
 
   // Citizen Shield — fire greeting on first open
   if (tabId === 'citizen' && !window._citizenInit) {
@@ -350,19 +355,24 @@ window.fetchAIMetrics = async function() {
     });
     const data = await res.json();
     if (data.success) {
-      document.getElementById('monitor-active-provider').textContent = data.activeProvider;
-      document.getElementById('monitor-active-model').textContent = data.activeModel;
-      document.getElementById('monitor-total-requests').textContent = data.totalRequests;
-      document.getElementById('monitor-avg-inference').textContent = data.avgInferenceTime + 'ms';
-      document.getElementById('monitor-status').textContent = data.status;
+      const p1 = document.getElementById('monitor-active-provider'); if(p1) p1.textContent = data.activeProvider;
+      const p2 = document.getElementById('monitor-active-model'); if(p2) p2.textContent = data.activeModel;
+      const p3 = document.getElementById('monitor-total-requests'); if(p3) p3.textContent = data.totalRequests;
+      const p4 = document.getElementById('monitor-avg-inference'); if(p4) p4.textContent = data.avgInferenceTime + 'ms';
+      const p5 = document.getElementById('monitor-status'); if(p5) p5.textContent = data.status;
+      
+      const s1 = document.getElementById('monitor-fallback-status');
       if (data.fallbackActive) {
-        document.getElementById('monitor-status').style.color = "var(--accent-orange)";
-        document.getElementById('monitor-fallback-status').textContent = "Yes";
-        document.getElementById('monitor-fallback-status').style.color = "var(--accent-orange)";
+        if(p5) p5.style.color = "var(--accent-orange)";
+        if(s1) { s1.textContent = "Yes"; s1.style.color = "var(--accent-orange)"; }
       } else {
-        document.getElementById('monitor-status').style.color = "var(--accent-green)";
-        document.getElementById('monitor-fallback-status').textContent = "No";
-        document.getElementById('monitor-fallback-status').style.color = "var(--text-muted)";
+        if(p5) p5.style.color = "var(--accent-green)";
+        if(s1) { s1.textContent = "No"; s1.style.color = "var(--text-muted)"; }
+      }
+      
+      const select = document.getElementById('settings-provider-select');
+      if (select && data.activeProvider) {
+        select.value = data.activeProvider;
       }
     }
   } catch(e) { /* log removed */ }
