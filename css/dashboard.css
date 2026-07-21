@@ -1,0 +1,117 @@
+/* ============================================================
+   dashboard.css — Command Centre Dashboard Styles
+   ============================================================ */
+
+/* ---- KPI Grid ---- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  position: relative;
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-base);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  cursor: default;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.08;
+  transform: translate(20px, -20px);
+}
+.kpi-card.threat { background: linear-gradient(135deg, rgba(239,68,68,0.08) 0%, rgba(17,24,39,1) 60%); border-color: rgba(239,68,68,0.2); }
+.kpi-card.threat::before { background: var(--accent-red); }
+.kpi-card.success { background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(17,24,39,1) 60%); border-color: rgba(16,185,129,0.2); }
+.kpi-card.success::before { background: var(--accent-green); }
+.kpi-card.warning { background: linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(17,24,39,1) 60%); border-color: rgba(245,158,11,0.2); }
+.kpi-card.warning::before { background: var(--accent-amber); }
+.kpi-card.info { background: linear-gradient(135deg, rgba(124,58,237,0.08) 0%, rgba(17,24,39,1) 60%); border-color: rgba(124,58,237,0.2); }
+.kpi-card.info::before { background: var(--accent-purple); }
+.kpi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+
+.kpi-icon { font-size: 20px; margin-bottom: 8px; }
+.kpi-value {
+  font-size: 28px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -1px;
+}
+.kpi-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+.kpi-delta { font-size: 11px; font-weight: 600; }
+.kpi-delta.up { color: var(--accent-red); }
+.kpi-delta.down { color: var(--accent-green); }
+.kpi-sparkline { margin-top: 12px; }
+
+/* ---- Charts Row ---- */
+.charts-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-base);
+}
+.chart-card:hover { border-color: var(--border-accent); }
+.chart-card.wide { /* takes up 2fr */ }
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.chart-header h2 { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.chart-legend { display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--text-secondary); }
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+
+/* ---- Bottom Row ---- */
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.alert-feed-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(239,68,68,0.15);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* ---- Alert List ---- */
+.alert-list { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; }
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--border-radius-sm);
+  font-size: 12px;
+  border-left: 3px solid;
+  animation: slideInLeft 0.4s ease;
+}
+.alert-item.high { background: rgba(239,68,68,0.07); border-color: var(--accent-red); }
+.alert-item.medium { background: rgba(245,158,11,0.07); border-color: var(--accent-amber); }
+.alert-item.low { background: rgba(59,130,246,0.07); border-color: var(--accent-blue); }
+.alert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.alert-body { flex: 1; }
+.alert-title { font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+.alert-detail { color: var(--text-secondary); }
+.alert-time { font-size: 10px; color: var(--text-muted); white-space: nowrap; margin-top: 2px; }

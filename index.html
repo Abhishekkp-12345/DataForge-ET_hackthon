@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DRISHTI v3.0 — AI Digital Public Safety Intelligence Platform | India</title>
+  <meta name="description" content="DRISHTI v3.0: Multi-agent AI platform integrating computer vision, graph intelligence, geospatial analytics, XAI, and conversational AI for proactive digital crime prevention across India." />
+  <meta name="keywords" content="digital arrest scam, counterfeit currency, fraud detection, cybercrime, AI, law enforcement India, MHA, NCRB, multi-agent AI, predictive policing, XAI" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/modules.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/v2-modules.css" />
+  <link rel="stylesheet" href="css/v3-modules.css" />
+  <link rel="stylesheet" href="css/v5-premium.css" />
+</head>
+<body>
+<canvas id="particle-canvas"></canvas>
+
+<!-- ═══════════════════════════════ LOGIN OVERLAY ═══════════════════════════════ -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-card card">
+    <div class="login-brand">
+      <svg width="40" height="40" viewBox="0 0 34 34" fill="none">
+        <circle cx="17" cy="17" r="15" stroke="url(#login-bg2)" stroke-width="2"/>
+        <path d="M17 5 L24 13 L20.5 13 L20.5 29 L13.5 29 L13.5 13 L10 13 Z" fill="url(#login-bg2)"/>
+        <defs>
+          <linearGradient id="login-bg2" x1="0" y1="0" x2="34" y2="34">
+            <stop offset="0%" stop-color="#00d4ff"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h2>DRISHTI v4.0</h2>
+      <p>Digital Public Safety Platform</p>
+    </div>
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" class="form-control" required placeholder="officer@drishti.gov.in" />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-control" required placeholder="••••••••" />
+      </div>
+      <div class="login-actions">
+        <button type="submit" class="btn btn-primary" style="width:100%">Authenticate</button>
+      </div>
+      <div id="login-error" class="login-error" style="display:none; color:var(--accent-red); margin-top:10px; font-size:12px; text-align:center;"></div>
+    </form>
+    <div class="login-footer">
+      <span>MHA · NCRB · RBI · CERT-In · NPCI</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ SIDEBAR ═══════════════════════════════ -->
+<nav class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <circle cx="17" cy="17" r="15" stroke="url(#bg2)" stroke-width="2"/>
+        <path d="M17 5 L24 13 L20.5 13 L20.5 29 L13.5 29 L13.5 13 L10 13 Z" fill="url(#bg2)"/>
+        <circle cx="17" cy="17" r="5" fill="none" stroke="url(#bg2)" stroke-width="1" stroke-dasharray="2,2" opacity="0.5"/>
+        <defs>
+          <linearGradient id="bg2" x1="0" y1="0" x2="34" y2="34">
+            <stop offset="0%" stop-color="#00d4ff"/>
+            <stop offset="100%" stop-color="#7c3aed"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div>
+        <div class="brand-text">
+          <h1>DRISHTI</h1>
+          <span>v4.1 · Multi-Agent AI</span>
+        </div>
+    </div>
+    <div class="brand-version-dot" title="v4.1 — All Systems Active"></div>
+  </div>
+
+  <div class="sidebar-section-label">Intelligence Hub</div>
+  <ul class="nav-list" role="list">
+    <li><button class="nav-item active" id="nav-dashboard" data-tab="dashboard" aria-current="page">
+      <span class="nav-icon">⬡</span><span>Command Centre</span>
+      <span class="nav-badge live">LIVE</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-threat" data-tab="threat">
+      <span class="nav-icon">🚨</span><span>Threat Intelligence</span>
+      <span class="nav-badge alert" id="threat-badge">2</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-fusion" data-tab="fusion">
+      <span class="nav-icon">🔗</span><span>Intel Fusion</span>
+      <span class="nav-badge alert" id="fusion-badge">7</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-predict" data-tab="predict">
+      <span class="nav-icon">📈</span><span>Predictive Analytics</span>
+    </button></li>
+  </ul>
+
+  <div class="sidebar-section-label">Detection Modules</div>
+  <ul class="nav-list" role="list">
+    <li><button class="nav-item" id="nav-scam" data-tab="scam">
+      <span class="nav-icon">🛡</span><span>Scam Detector</span>
+      <span class="nav-badge alert" id="scam-badge">3</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-currency" data-tab="currency">
+      <span class="nav-icon">₹</span><span>Currency Scanner</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-graph" data-tab="graph">
+      <span class="nav-icon">◎</span><span>Fraud Graph</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-geo" data-tab="geo">
+      <span class="nav-icon">⊕</span><span>Geo Intelligence</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-citizen" data-tab="citizen">
+      <span class="nav-icon">❋</span><span>Citizen Shield</span>
+    </button></li>
+  </ul>
+
+  <div class="sidebar-section-label">Investigations</div>
+  <ul class="nav-list" role="list">
+    <li><button class="nav-item" id="nav-cases" data-tab="cases">
+      <span class="nav-icon">📁</span><span>Case Management</span>
+      <span class="nav-badge" style="background:rgba(16,185,129,0.2);color:#10b981;border:1px solid rgba(16,185,129,0.3)">5</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-copilot" data-tab="copilot">
+      <span class="nav-icon">🤖</span><span>Officer AI Copilot</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-arch" data-tab="arch">
+      <span class="nav-icon">◈</span><span>Architecture</span>
+    </button></li>
+    <!-- Admin Only AI Tabs -->
+    <li><button class="nav-item" id="nav-ai-monitor" data-tab="ai-monitor">
+      <span class="nav-icon">📊</span><span>AI Monitor</span>
+    </button></li>
+    <li><button class="nav-item" id="nav-ai-settings" data-tab="ai-settings">
+      <span class="nav-icon">⚙️</span><span>AI Settings</span>
+    </button></li>
+  </ul>
+
+  <!-- Agent Status -->
+  <div class="agent-status-panel" id="sidebar-agents">
+    <div class="asp-title">AI Agents</div>
+    <div class="agent-dots">
+      <span class="agent-dot active" title="Scam Detection Agent">S</span>
+      <span class="agent-dot active" title="CV Currency Agent">₹</span>
+      <span class="agent-dot active" title="Graph Intelligence Agent">G</span>
+      <span class="agent-dot active" title="Geo Analytics Agent">⊕</span>
+      <span class="agent-dot working" title="Fusion Agent">F</span>
+      <span class="agent-dot active" title="Citizen Bot">K</span>
+      <span class="agent-dot active" title="Predictive Agent">P</span>
+      <span class="agent-dot working" title="Officer Copilot">C</span>
+      <span class="agent-dot active" title="Threat Engine">T</span>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="system-status"><span class="status-dot online"></span><span>All Systems Operational</span></div>
+    <div class="sidebar-meta">MHA · NCRB · RBI · CERT-In · NPCI</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
+<main class="main-content" id="main-content" role="main">
+
+  <!-- Topbar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar">☰</button>
+      <div class="breadcrumb" id="breadcrumb">Command Centre</div>
+    </div>
+    <div class="topbar-center">
+      <div class="alert-ticker" id="alert-ticker" role="status" aria-live="polite">
+        <span class="ticker-icon">⚠</span>
+        <span id="ticker-text">Loading threat intelligence feed...</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-stat"><span class="topbar-stat-value" id="live-threats">847</span><span class="topbar-stat-label">Active Threats</span></div>
+      <div class="topbar-stat"><span class="topbar-stat-value" id="live-blocked">1,239</span><span class="topbar-stat-label">Blocked Today</span></div>
+      <div class="topbar-stat"><span class="topbar-stat-value" id="live-agents" style="color:#10b981">7/7</span><span class="topbar-stat-label">Agents Online</span></div>
+      <div class="datetime-display" id="datetime-display"></div>
+      <div class="topbar-avatar-wrap" style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div class="avatar" aria-label="Officer AK Sharma">AKS</div>
+          <div class="avatar-role">Sr. Analyst</div>
+        </div>
+        <button onclick="logout()" class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; border-color: var(--accent-red); color: var(--accent-red); border-radius: 4px;" title="Logout">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Tab Panels -->
+  <div class="tab-panels" id="tab-panels">
+
+    <!-- ══════════════════ DASHBOARD ══════════════════ -->
+    <section class="tab-panel active" id="panel-dashboard" aria-label="Command Centre">
+      <div class="panel-header">
+        <h1>Command Centre Overview</h1>
+        <div class="panel-header-actions">
+          <button class="btn btn-sm btn-ghost" id="export-report-btn">⬇ Export Report</button>
+          <button class="btn btn-sm btn-primary" id="refresh-btn">↻ Refresh Intel</button>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card threat"><div class="kpi-icon">🛡</div><div class="kpi-value" id="kpi-scam-val">1,247</div><div class="kpi-label">Scam Calls Flagged</div><div class="kpi-delta up">▲ 18.4% vs yesterday</div><canvas id="spark-scam" width="80" height="30"></canvas></div>
+        <div class="kpi-card success"><div class="kpi-icon">₹</div><div class="kpi-value" id="kpi-curr-val">3,812</div><div class="kpi-label">FICN Detected</div><div class="kpi-delta down">▼ 6.2% in circulation</div><canvas id="spark-curr" width="80" height="30"></canvas></div>
+        <div class="kpi-card warning"><div class="kpi-icon">◎</div><div class="kpi-value" id="kpi-ring-val">42</div><div class="kpi-label">Fraud Rings Mapped</div><div class="kpi-delta up">▲ 3 new networks</div><canvas id="spark-rings" width="80" height="30"></canvas></div>
+        <div class="kpi-card info"><div class="kpi-icon">❋</div><div class="kpi-value" id="kpi-cit-val">58,209</div><div class="kpi-label">Citizens Protected</div><div class="kpi-delta up">▲ 24.7% this month</div><canvas id="spark-cit" width="80" height="30"></canvas></div>
+        <div class="kpi-card purple"><div class="kpi-icon">🔗</div><div class="kpi-value" id="kpi-fusion-val">1,847</div><div class="kpi-label">Intel Correlations</div><div class="kpi-delta up">▲ 94.2% accuracy</div><canvas id="spark-fusion" width="80" height="30"></canvas></div>
+        <div class="kpi-card cyan"><div class="kpi-icon">📈</div><div class="kpi-value" id="kpi-pred-val">89.3%</div><div class="kpi-label">Prediction Accuracy</div><div class="kpi-delta up">▲ 7-day forecast</div><canvas id="spark-pred" width="80" height="30"></canvas></div>
+        <div class="kpi-card orange"><div class="kpi-icon">📁</div><div class="kpi-value" id="kpi-case-val">127</div><div class="kpi-label">Active Cases</div><div class="kpi-delta up">▲ 14 opened today</div><canvas id="spark-cases" width="80" height="30"></canvas></div>
+        <div class="kpi-card green2"><div class="kpi-icon">⚡</div><div class="kpi-value" id="kpi-resp-val">2.1s</div><div class="kpi-label">Avg Alert Latency</div><div class="kpi-delta down">▼ 0.3s improvement</div><canvas id="spark-resp" width="80" height="30"></canvas></div>
+      </div>
+
+      <!-- Multi-Agent Status Panel -->
+      <div class="agent-panel-row">
+        <div class="card agent-overview-card">
+          <div class="card-header-row">
+            <h2>🤖 Multi-Agent Intelligence System</h2>
+            <span class="pulse-dot"></span>
+          </div>
+          <div class="agent-grid" id="agent-grid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+        <div class="card correlation-card">
+          <div class="chart-header"><h2>Real-Time Data Correlation Matrix</h2></div>
+          <canvas id="chart-correlation" height="140"></canvas>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card wide">
+          <div class="chart-header">
+            <h2>Cybercrime Intelligence Trend</h2>
+            <div class="chart-legend">
+              <span class="legend-dot" style="background:#00d4ff"></span><span>Digital Arrest</span>
+              <span class="legend-dot" style="background:#7c3aed"></span><span>Financial Fraud</span>
+              <span class="legend-dot" style="background:#f59e0b"></span><span>FICN</span>
+              <span class="legend-dot" style="background:#10b981"></span><span>Predictions</span>
+            </div>
+          </div>
+          <canvas id="chart-trend" height="80"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header"><h2>Threat Distribution</h2></div>
+          <canvas id="chart-donut" height="180"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="bottom-row">
+        <div class="alert-feed-card" id="alert-feed-card">
+          <div class="card-header-row">
+            <h2>🔴 Live Threat Intelligence Feed</h2>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="pulse-dot"></span>
+              <button class="btn btn-sm btn-ghost" onclick="clearAlerts()">Clear</button>
+            </div>
+          </div>
+          <div class="alert-list" id="alert-list" role="log" aria-live="polite"></div>
+        </div>
+        <div class="chart-card" id="top-states-card">
+          <div class="chart-header"><h2>Top States — Cybercrime Volume</h2></div>
+          <canvas id="chart-states" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ INTELLIGENCE FUSION ENGINE ══════════════════ -->
+    <section class="tab-panel" id="panel-fusion" aria-label="Intelligence Fusion Engine">
+      <div class="panel-header">
+        <h1>Intelligence Fusion Engine</h1>
+        <div class="panel-header-actions">
+          <div class="active-badge" id="fusion-status-badge"><span class="pulse-dot-sm"></span> 7 Agents Active</div>
+          <button class="btn btn-sm btn-ghost" onclick="exportFusion('csv')">CSV Export</button>
+          <button class="btn btn-sm btn-ghost" onclick="exportFusion('pdf')">PDF Export</button>
+          <button class="btn btn-sm btn-primary" onclick="runFusionCycle()">⚡ Run Fusion Cycle</button>
+        </div>
+      </div>
+
+      <div class="fusion-layout">
+        <!-- Data Source Ingestion -->
+        <div class="card fusion-sources-card">
+          <h2>Data Source Status</h2>
+          <div class="source-list" id="source-list">
+            <div class="source-item" id="src-telecom">
+              <div class="source-icon">📡</div>
+              <div class="source-info"><div class="source-name">Telecom CDR Stream</div><div class="source-meta" id="src-telecom-meta">Connecting...</div></div>
+              <div class="source-rate" id="src-telecom-rate">—</div>
+              <div class="source-ind" id="src-telecom-ind"></div>
+            </div>
+            <div class="source-item" id="src-banking">
+              <div class="source-icon">🏦</div>
+              <div class="source-info"><div class="source-name">Banking Transaction API</div><div class="source-meta" id="src-banking-meta">Connecting...</div></div>
+              <div class="source-rate" id="src-banking-rate">—</div>
+              <div class="source-ind" id="src-banking-ind"></div>
+            </div>
+            <div class="source-item" id="src-ncrp">
+              <div class="source-icon">📋</div>
+              <div class="source-info"><div class="source-name">NCRP Portal Feed</div><div class="source-meta" id="src-ncrp-meta">Connecting...</div></div>
+              <div class="source-rate" id="src-ncrp-rate">—</div>
+              <div class="source-ind" id="src-ncrp-ind"></div>
+            </div>
+            <div class="source-item" id="src-social">
+              <div class="source-icon">💬</div>
+              <div class="source-info"><div class="source-name">Social Signal Monitor</div><div class="source-meta" id="src-social-meta">Connecting...</div></div>
+              <div class="source-rate" id="src-social-rate">—</div>
+              <div class="source-ind" id="src-social-ind"></div>
+            </div>
+            <div class="source-item" id="src-geo">
+              <div class="source-icon">🛰</div>
+              <div class="source-info"><div class="source-name">Geospatial Event Stream</div><div class="source-meta" id="src-geo-meta">Connecting...</div></div>
+              <div class="source-rate" id="src-geo-rate">—</div>
+              <div class="source-ind" id="src-geo-ind"></div>
+            </div>
+            <div class="source-item" id="src-darkweb">
+              <div class="source-icon">🌑</div>
+              <div class="source-info"><div class="source-name">Dark Web Intelligence</div><div class="source-meta" id="src-darkweb-meta">Connecting...</div></div>
+              <div class="source-rate" id="src-darkweb-rate">—</div>
+              <div class="source-ind" id="src-darkweb-ind"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Agent Pipeline Visualiser -->
+        <div class="card fusion-pipeline-card">
+          <h2>Agent Processing Pipeline</h2>
+          <div class="pipeline-vis" id="pipeline-vis">
+            <div class="pipeline-stage" id="ps-ingest">
+              <div class="ps-icon">📥</div>
+              <div class="ps-name">Ingest</div>
+              <div class="ps-count" id="ps-ingest-count">0</div>
+              <div class="ps-bar"><div class="ps-fill" id="pf-ingest"></div></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-stage" id="ps-enrich">
+              <div class="ps-icon">🧠</div>
+              <div class="ps-name">Enrich</div>
+              <div class="ps-count" id="ps-enrich-count">0</div>
+              <div class="ps-bar"><div class="ps-fill" id="pf-enrich"></div></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-stage" id="ps-correlate">
+              <div class="ps-icon">🔗</div>
+              <div class="ps-name">Correlate</div>
+              <div class="ps-count" id="ps-correlate-count">0</div>
+              <div class="ps-bar"><div class="ps-fill" id="pf-correlate"></div></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-stage" id="ps-score">
+              <div class="ps-icon">⚖</div>
+              <div class="ps-name">Score</div>
+              <div class="ps-count" id="ps-score-count">0</div>
+              <div class="ps-bar"><div class="ps-fill" id="pf-score"></div></div>
+            </div>
+            <div class="pipeline-arrow">→</div>
+            <div class="pipeline-stage" id="ps-alert">
+              <div class="ps-icon">🚨</div>
+              <div class="ps-name">Alert</div>
+              <div class="ps-count" id="ps-alert-count">0</div>
+              <div class="ps-bar"><div class="ps-fill" id="pf-alert"></div></div>
+            </div>
+          </div>
+          <canvas id="chart-fusion-throughput" height="100"></canvas>
+        </div>
+
+        <!-- Threat Packages -->
+        <div class="card fusion-threats-card full-width">
+          <div class="card-header-row">
+            <h2>🔴 Fused Threat Intelligence Packages</h2>
+            <button class="btn btn-sm btn-primary" onclick="generateThreatPackage()">+ Generate Package</button>
+          </div>
+          <div class="threat-packages" id="threat-packages">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Correlation Heatmap -->
+        <div class="card fusion-heatmap-card">
+          <h2>Cross-Source Correlation Heatmap</h2>
+          <canvas id="chart-corr-heatmap" height="180"></canvas>
+        </div>
+
+        <!-- Signal Strength -->
+        <div class="card fusion-signal-card">
+          <h2>Signal Confidence by Source</h2>
+          <canvas id="chart-signal" height="180"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ PREDICTIVE ANALYTICS ══════════════════ -->
+    <section class="tab-panel" id="panel-predict" aria-label="Predictive Crime Analytics">
+      <div class="panel-header">
+        <h1>Predictive Crime Analytics</h1>
+        <div class="panel-header-actions">
+          <select class="form-control-sm" id="predict-horizon" onchange="updatePrediction(this.value)">
+            <option value="24h">Next 24 Hours</option>
+            <option value="7d" selected>Next 7 Days</option>
+            <option value="30d">Next 30 Days</option>
+          </select>
+          <button class="btn btn-sm btn-ghost" onclick="exportPrediction('csv')">CSV Export</button>
+          <button class="btn btn-sm btn-ghost" onclick="exportPrediction('pdf')">PDF Export</button>
+          <button class="btn btn-sm btn-primary" onclick="runPrediction()">🔮 Run Forecast</button>
+        </div>
+      </div>
+
+      <div class="predict-layout">
+        <!-- Forecast Chart -->
+        <div class="card predict-main-card">
+          <div class="chart-header">
+            <h2>Crime Volume Forecast — Time Series Prediction</h2>
+            <div class="chart-legend">
+              <span class="legend-dot" style="background:#00d4ff"></span><span>Actual</span>
+              <span class="legend-dot" style="background:rgba(0,212,255,0.3);border:1px dashed #00d4ff;border-radius:50%"></span><span>Predicted</span>
+              <span class="legend-dot" style="background:#7c3aed"></span><span>Confidence Band</span>
+            </div>
+          </div>
+          <canvas id="chart-forecast" height="100"></canvas>
+        </div>
+
+        <!-- Hotspot Probability -->
+        <div class="card predict-hotspot-card">
+          <h2>Hotspot Risk Probability — Next 7 Days</h2>
+          <div class="hotspot-probability-list" id="hotspot-probability-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Model Performance -->
+        <div class="card predict-model-card">
+          <h2>Model Health Dashboard</h2>
+          <div class="model-metrics" id="model-metrics">
+            <!-- populated by JS -->
+          </div>
+          <canvas id="chart-model-perf" height="120"></canvas>
+        </div>
+
+        <!-- Intervention Recommendations -->
+        <div class="card predict-actions-card full-width">
+          <div class="card-header-row">
+            <h2>🎯 AI-Recommended Interventions</h2>
+            <span class="badge-info">Updated every 15 minutes</span>
+          </div>
+          <div class="intervention-grid" id="intervention-grid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Feature Importance -->
+        <div class="card predict-features-card">
+          <h2>Predictive Feature Importance</h2>
+          <canvas id="chart-feature-importance" height="180"></canvas>
+        </div>
+
+        <!-- Patrol Optimizer -->
+        <div class="card predict-patrol-card">
+          <h2>Patrol Route Optimizer</h2>
+          <div class="patrol-zones" id="patrol-zones">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ SCAM DETECTOR ══════════════════ -->
+    <section class="tab-panel" id="panel-scam" aria-label="Digital Arrest Scam Detector">
+      <div class="panel-header">
+        <h1>Digital Arrest Scam Detector</h1>
+        <div class="panel-header-actions">
+          <div class="active-badge"><span class="pulse-dot-sm"></span> Real-time Monitoring Active</div>
+        </div>
+      </div>
+      <div class="scam-grid">
+        <div class="scam-input-card card">
+          <h2>Call Session Analyser</h2>
+          <p class="card-desc">Submit call metadata for multi-signal AI analysis. The XAI engine explains every decision with SHAP-style feature attribution.</p>
+          <div class="form-group"><label for="phone-input">Caller Number</label><input type="text" id="phone-input" class="form-control" placeholder="+91 98XXXXXXXX" maxlength="14" /></div>
+          <div class="form-group"><label for="call-duration">Call Duration (seconds)</label><input type="number" id="call-duration" class="form-control" placeholder="e.g. 847" /></div>
+          <div class="form-group">
+            <label for="claim-input">Caller Claims to Be</label>
+            <select id="claim-input" class="form-control">
+              <option value="">— Select —</option>
+              <option value="cbi">CBI Officer</option>
+              <option value="ed">ED (Enforcement Directorate)</option>
+              <option value="customs">Customs Officer</option>
+              <option value="police">Senior Police Officer</option>
+              <option value="ib">Intelligence Bureau</option>
+              <option value="telecom">TRAI / Telecom Officer</option>
+              <option value="court">High Court Judge</option>
+              <option value="narcotics">Narcotics Control Bureau</option>
+              <option value="other">Other Government Official</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="media-upload">Audio / Video Evidence (Optional)</label>
+            <input type="file" id="media-upload" class="form-control" accept="audio/*,video/*" />
+          </div>
+          <div class="form-group"><label for="transcript-input">Call Transcript / Script Snippet</label><textarea id="transcript-input" class="form-control" rows="4" placeholder="Paste partial call transcript..."></textarea></div>
+          <div class="form-check-group">
+            <label class="check-label"><input type="checkbox" id="chk-video" /> Video call involved</label>
+            <label class="check-label"><input type="checkbox" id="chk-badge" /> Caller showed badge/ID</label>
+            <label class="check-label"><input type="checkbox" id="chk-payment" /> Payment requested</label>
+            <label class="check-label"><input type="checkbox" id="chk-stay" /> Told to stay on call</label>
+            <label class="check-label"><input type="checkbox" id="chk-share" /> Asked to share screen</label>
+            <label class="check-label"><input type="checkbox" id="chk-voice-mod" /> Voice sounds AI/modified</label>
+          </div>
+          <button class="btn btn-primary btn-full" id="analyse-scam-btn" onclick="analyseScam()">🛡 Analyse — AI + XAI</button>
+        </div>
+
+        <div class="scam-result-card card" id="scam-result-card">
+          <h2>Analysis Result</h2>
+          <div class="result-placeholder" id="scam-placeholder"><div class="placeholder-icon">🔍</div><p>Submit call details to run AI scam detection with full explainability.</p></div>
+          <div class="scam-result hidden" id="scam-result-inner">
+            <div class="risk-meter-wrap">
+              <div class="risk-label-row"><span>Dynamic Risk Score</span><span class="risk-level-text" id="risk-level-text">—</span></div>
+              <div class="risk-meter" role="progressbar"><div class="risk-fill" id="risk-fill"></div></div>
+              <div class="risk-score-row"><span id="risk-score-val">0</span><span>/ 100</span></div>
+            </div>
+            <div class="verdict-box" id="verdict-box">
+              <div class="verdict-icon" id="verdict-icon">⚠</div>
+              <div class="verdict-text" id="verdict-text">Analysing...</div>
+              <div class="verdict-sub" id="verdict-sub"></div>
+            </div>
+            <!-- XAI Feature Attribution -->
+            <div class="xai-section" id="xai-section">
+              <div class="xai-header"><span class="xai-badge">XAI</span> Illustrative Feature Contribution</div>
+              <canvas id="chart-xai-shap" height="140"></canvas>
+              <div class="xai-explanation" id="xai-explanation"></div>
+            </div>
+            <div class="indicators-grid" id="indicators-grid"></div>
+            <div class="actions-bar">
+              <button class="btn btn-danger" onclick="generateMHAAlert()">⚡ MHA Alert</button>
+              <button class="btn btn-warning" onclick="blockNumber()">🚫 Flag Number</button>
+              <button class="btn btn-ghost" onclick="exportEvidence()">📋 Evidence</button>
+              <button class="btn btn-ghost" onclick="openCase()">📁 Open Case</button>
+            </div>
+            <div class="mha-alert-box hidden" id="mha-alert-box"></div>
+          </div>
+        </div>
+
+        <div class="card full-width" id="scam-history-card">
+          <div class="card-header-row">
+            <h2>Analysis History</h2>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <input type="text" id="scam-search" class="form-control-sm" placeholder="Search phone, identity..." oninput="fetchScamHistory(1)" style="width:200px" />
+              <select id="scam-risk-filter" class="form-control-sm" onchange="fetchScamHistory(1)">
+                <option value="">All Risks</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button class="btn btn-sm btn-ghost" onclick="exportScamCSV()">CSV</button>
+              <button class="btn btn-sm btn-ghost" onclick="exportScamPDF()">PDF</button>
+            </div>
+          </div>
+          <div class="sessions-table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Date</th><th>Phone</th><th>Claimed Identity</th><th>Duration</th><th>Risk</th><th>Confidence</th><th>Provider</th><th>Actions</th></tr></thead>
+              <tbody id="scam-history-tbody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="scam-pagination" style="display:flex; justify-content:flex-end; gap:5px; margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ SCAM DETAILS MODAL ══════════════════ -->
+    <div id="scam-details-modal" class="modal-overlay hidden" style="z-index:9999;">
+      <div class="modal-card" style="max-width:800px; width:90%;">
+        <div class="modal-header">
+          <h2>Digital Arrest Analysis Details</h2>
+          <button class="btn-close" onclick="closeScamDetailsModal()">✕</button>
+        </div>
+        <div class="modal-body" id="scam-details-content" style="max-height:70vh; overflow-y:auto; display:flex; flex-direction:column; gap:20px;">
+          <div style="display:flex; justify-content:space-between;">
+            <div>
+              <p><strong>Provider:</strong> <span id="scam-modal-provider"></span></p>
+              <p><strong>Date:</strong> <span id="scam-modal-date"></span></p>
+              <p><strong>Processing Time:</strong> <span id="scam-modal-time"></span> ms</p>
+            </div>
+            <div>
+              <p><strong>Risk Classification:</strong> <span id="scam-modal-risk"></span></p>
+              <p><strong>Confidence:</strong> <span id="scam-modal-confidence"></span>%</p>
+              <p><strong>Verdict:</strong> <span id="scam-modal-verdict"></span></p>
+            </div>
+          </div>
+          <hr class="divider"/>
+          <div>
+            <h3>AI Summary</h3>
+            <p id="scam-modal-summary" style="background:var(--bg-lighter); padding:10px; border-radius:6px;"></p>
+          </div>
+          <div>
+            <h3>Transcript</h3>
+            <p id="scam-modal-transcript" style="background:var(--bg-lighter); padding:10px; border-radius:6px; font-family:var(--font-mono); font-size:0.9em; white-space:pre-wrap;"></p>
+          </div>
+          <div style="display:flex; gap:20px;">
+            <div style="flex:1;">
+              <h3>Detected Entities / Threats</h3>
+              <ul id="scam-modal-entities" style="padding-left:20px;"></ul>
+            </div>
+            <div style="flex:1;">
+              <h3>Recommended Actions</h3>
+              <ul id="scam-modal-actions" style="padding-left:20px;"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="counterfeit-details-modal" class="modal-overlay hidden" style="z-index:9999;">
+      <div class="modal-card" style="max-width:800px; width:90%;">
+        <div class="modal-header">
+          <h2>Counterfeit Analysis Details</h2>
+          <button class="btn-close" onclick="closeCounterfeitDetailsModal()">✕</button>
+        </div>
+        <div class="modal-body" id="counterfeit-details-content" style="max-height:70vh; overflow-y:auto; display:flex; flex-direction:column; gap:20px;">
+          <div style="display:flex; justify-content:space-between;">
+            <div>
+              <p><strong>Provider:</strong> <span id="counterfeit-modal-provider"></span></p>
+              <p><strong>Date:</strong> <span id="counterfeit-modal-date"></span></p>
+              <p><strong>Processing Time:</strong> <span id="counterfeit-modal-time"></span> ms</p>
+            </div>
+            <div>
+              <p><strong>Risk Classification:</strong> <span id="counterfeit-modal-risk"></span></p>
+              <p><strong>Confidence:</strong> <span id="counterfeit-modal-confidence"></span>%</p>
+              <p><strong>Verdict:</strong> <span id="counterfeit-modal-verdict"></span></p>
+            </div>
+          </div>
+          <hr class="divider"/>
+          <div>
+            <h3>AI Summary</h3>
+            <p id="counterfeit-modal-summary" style="background:var(--bg-lighter); padding:10px; border-radius:6px;"></p>
+          </div>
+          <div style="text-align:center;">
+            <h3>Analyzed Image</h3>
+            <img id="counterfeit-modal-image" src="" alt="Analyzed Note" style="max-width:100%; max-height:200px; border-radius:6px; margin-top:10px;"/>
+          </div>
+          <div style="display:flex; gap:20px;">
+            <div style="flex:1;">
+              <h3>Detected Features</h3>
+              <ul id="counterfeit-modal-detected" style="padding-left:20px; color:var(--accent-green);"></ul>
+            </div>
+            <div style="flex:1;">
+              <h3>Missing Features</h3>
+              <ul id="counterfeit-modal-missing" style="padding-left:20px; color:var(--accent-red);"></ul>
+            </div>
+          </div>
+          <div style="display:flex; gap:20px;">
+            <div style="flex:1;">
+              <h3>Anomalies</h3>
+              <ul id="counterfeit-modal-anomalies" style="padding-left:20px; color:var(--accent-orange);"></ul>
+            </div>
+            <div style="flex:1;">
+              <h3>Recommended Actions</h3>
+              <ul id="counterfeit-modal-actions" style="padding-left:20px;"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════ CURRENCY SCANNER ══════════════════ -->
+    <section class="tab-panel" id="panel-currency" aria-label="Counterfeit Currency Scanner">
+      <div class="panel-header">
+        <h1>Counterfeit Currency Identification</h1>
+        <div class="panel-header-actions">
+          <span class="badge-info">CV Model v3.2 · ResNet-152 · Accuracy: 98.7%</span>
+          <button class="btn btn-sm btn-ghost" onclick="switchScanMode()">⊞ Batch Mode</button>
+        </div>
+      </div>
+      <div class="currency-grid">
+        <div class="card currency-upload-card">
+          <h2>Note Authentication</h2>
+          <p class="card-desc">Upload or capture currency note image. AI performs 7-point security analysis with full CV confidence breakdown.</p>
+          <div class="denomination-selector">
+            <span class="denom-label">Denomination:</span>
+            <div class="denom-btns">
+              <button class="denom-btn active" onclick="selectDenom(this,500)">₹500</button>
+              <button class="denom-btn" onclick="selectDenom(this,200)">₹200</button>
+              <button class="denom-btn" onclick="selectDenom(this,100)">₹100</button>
+              <button class="denom-btn" onclick="selectDenom(this,50)">₹50</button>
+              <button class="denom-btn" onclick="selectDenom(this,2000)">₹2000</button>
+            </div>
+          </div>
+          <div class="upload-zone" id="upload-zone" onclick="document.getElementById('note-upload').click()" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" role="button" tabindex="0">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Click to upload or drag & drop</div>
+            <div class="upload-sub">JPG, PNG, HEIC · Max 10MB</div>
+            <input type="file" id="note-upload" accept="image/*" class="hidden" onchange="handleNoteUpload(event)" />
+          </div>
+          <canvas id="note-canvas" class="note-canvas hidden"></canvas>
+          <div class="scan-buttons">
+            <button class="btn btn-primary btn-full" id="scan-btn" onclick="scanNote()" disabled>🔬 Scan for Counterfeits</button>
+            <button class="btn btn-ghost btn-full" onclick="runDemoScan()">▶ Run Demo Analysis</button>
+          </div>
+        </div>
+
+        <div class="card currency-result-card">
+          <h2>Security Feature Analysis</h2>
+          <div class="security-features" id="security-features">
+            <div class="feature-item" id="feat-microprint"><div class="feature-icon">🔬</div><div class="feature-info"><div class="feature-name">Microprint Verification</div><div class="feature-status pending" id="fs-microprint">Awaiting scan</div></div><div class="feature-indicator" id="fi-microprint"></div></div>
+            <div class="feature-item" id="feat-thread"><div class="feature-icon">🧵</div><div class="feature-info"><div class="feature-name">Security Thread</div><div class="feature-status pending" id="fs-thread">Awaiting scan</div></div><div class="feature-indicator" id="fi-thread"></div></div>
+            <div class="feature-item" id="feat-serial"><div class="feature-icon">🔢</div><div class="feature-info"><div class="feature-name">Serial Number Pattern</div><div class="feature-status pending" id="fs-serial">Awaiting scan</div></div><div class="feature-indicator" id="fi-serial"></div></div>
+            <div class="feature-item" id="feat-latent"><div class="feature-icon">💡</div><div class="feature-info"><div class="feature-name">Latent Image (UV)</div><div class="feature-status pending" id="fs-latent">Awaiting scan</div></div><div class="feature-indicator" id="fi-latent"></div></div>
+            <div class="feature-item" id="feat-watermark"><div class="feature-icon">💧</div><div class="feature-info"><div class="feature-name">Watermark</div><div class="feature-status pending" id="fs-watermark">Awaiting scan</div></div><div class="feature-indicator" id="fi-watermark"></div></div>
+            <div class="feature-item" id="feat-intaglio"><div class="feature-icon">✋</div><div class="feature-info"><div class="feature-name">Intaglio Print Texture</div><div class="feature-status pending" id="fs-intaglio">Awaiting scan</div></div><div class="feature-indicator" id="fi-intaglio"></div></div>
+            <div class="feature-item" id="feat-optvar"><div class="feature-icon">🌈</div><div class="feature-info"><div class="feature-name">Optically Variable Ink</div><div class="feature-status pending" id="fs-optvar">Awaiting scan</div></div><div class="feature-indicator" id="fi-optvar"></div></div>
+          </div>
+          <!-- CV Confidence Breakdown (XAI) -->
+          <div class="cv-confidence-section hidden" id="cv-confidence-section">
+            <div class="xai-header"><span class="xai-badge">CV-XAI</span> Feature Confidence Breakdown</div>
+            <canvas id="chart-cv-confidence" height="110"></canvas>
+          </div>
+          <div class="authenticity-verdict hidden" id="authenticity-verdict">
+            <div class="verdict-icon-lg" id="auth-icon">✓</div>
+            <div class="verdict-title" id="auth-title">AUTHENTIC</div>
+            <div class="confidence-bar-wrap">
+              <div class="confidence-label-row"><span>Overall Confidence</span><span id="auth-confidence">—</span></div>
+              <div class="confidence-bar"><div class="confidence-fill" id="auth-confidence-fill"></div></div>
+            </div>
+            <div class="ficn-actions hidden" id="ficn-actions">
+              <button class="btn btn-danger" onclick="reportFICN()">🚨 Report to RBI</button>
+              <button class="btn btn-warning" onclick="flagBranch()">🏦 Flag Branch</button>
+              <button class="btn btn-ghost" onclick="addCurrencyToCase()">📁 Add to Case</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card full-width">
+          <div class="card-header-row">
+            <h2>Counterfeit Analysis History</h2>
+            <div class="header-actions">
+              <input type="text" id="counterfeit-search" class="form-control" placeholder="Search denomination..." oninput="debounceCounterfeitSearch(this.value)" />
+              <select id="counterfeit-filter" class="form-control" onchange="filterCounterfeitHistory(this.value)">
+                <option value="">All Statuses</option>
+                <option value="Critical">Critical (Counterfeit)</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low (Authentic)</option>
+              </select>
+              <button class="btn btn-sm btn-ghost" onclick="exportCounterfeit('csv')">CSV</button>
+              <button class="btn btn-sm btn-ghost" onclick="exportCounterfeit('pdf')">PDF</button>
+              <button class="btn btn-sm btn-ghost" onclick="fetchCounterfeitHistory(1)">↻ Refresh</button>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Denomination</th>
+                <th>Verdict</th>
+                <th>Confidence</th>
+                <th>Provider</th>
+                <th>Analyst</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="counterfeit-history-tbody">
+              <tr><td colspan="7" style="text-align:center;">Loading history...</td></tr>
+            </tbody>
+          </table>
+          <div class="pagination" id="counterfeit-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ FRAUD GRAPH ══════════════════ -->
+    <section class="tab-panel" id="panel-graph" aria-label="Fraud Network Graph Intelligence">
+      <div class="panel-header">
+        <h1>Fraud Network Graph Intelligence</h1>
+        <div class="panel-header-actions">
+          <button class="btn btn-sm btn-ghost" onclick="exportGraph()">📤 Export Evidence</button>
+          <button class="btn btn-sm btn-ghost" onclick="detectClusters()">◉ Detect Clusters</button>
+          <button class="btn btn-sm btn-primary" onclick="loadNewNetwork()">↻ Load Network</button>
+        </div>
+      </div>
+      <div class="graph-layout">
+        <div class="card graph-controls-card">
+          <h2>Network Filters</h2>
+          <div class="form-group"><label>Search Entity</label><input type="text" id="graph-search" class="form-control" placeholder="Name, account, number..." oninput="filterGraph(this.value)" /></div>
+          <div class="form-group">
+            <label>Node Types</label>
+            <div class="filter-checks">
+              <label class="check-label"><input type="checkbox" class="graph-filter" value="scammer" checked onchange="updateGraphFilter()"> Scammer</label>
+              <label class="check-label"><input type="checkbox" class="graph-filter" value="mule" checked onchange="updateGraphFilter()"> Money Mule</label>
+              <label class="check-label"><input type="checkbox" class="graph-filter" value="victim" checked onchange="updateGraphFilter()"> Victim</label>
+              <label class="check-label"><input type="checkbox" class="graph-filter" value="account" checked onchange="updateGraphFilter()"> Bank Account</label>
+              <label class="check-label"><input type="checkbox" class="graph-filter" value="phone" checked onchange="updateGraphFilter()"> Phone Number</label>
+            </div>
+          </div>
+          <div class="form-group"><label>Min Risk Score: <span id="risk-threshold-val">0</span></label><input type="range" id="risk-threshold" min="0" max="100" value="0" class="slider" oninput="updateRiskThreshold(this.value)" /></div>
+          
+          <div class="form-group">
+            <label>Community</label>
+            <select id="graph-community" class="form-control" onchange="fetchGraphData()">
+              <option value="">All Communities</option>
+              <option value="COMM-1">COMM-1 (Jamtara)</option>
+              <option value="COMM-2">COMM-2 (Mewat)</option>
+              <option value="COMM-3">COMM-3 (Mumbai)</option>
+              <option value="COMM-4">COMM-4 (Remote)</option>
+            </select>
+          </div>
+
+          <div class="form-group"><label>Time Range</label><select id="time-filter" class="form-control" onchange="fetchGraphData()"><option value="">All Time</option><option value="7d">Last 7 Days</option><option value="30d">Last 30 Days</option><option value="90d">Last 90 Days</option></select></div>
+          <hr class="divider" />
+          <div class="graph-stats" id="graph-stats">
+            <div class="graph-stat-item"><div class="graph-stat-val" id="gs-nodes">—</div><div class="graph-stat-lbl">Nodes</div></div>
+            <div class="graph-stat-item"><div class="graph-stat-val" id="gs-edges">—</div><div class="graph-stat-lbl">Links</div></div>
+            <div class="graph-stat-item"><div class="graph-stat-val" id="gs-rings">—</div><div class="graph-stat-lbl">Scammers</div></div>
+            <div class="graph-stat-item"><div class="graph-stat-val" id="gs-victims">—</div><div class="graph-stat-lbl">Victims</div></div>
+          </div>
+          <hr class="divider" />
+          <div class="form-group">
+            <label>Centrality Metric</label>
+            <select id="centrality-select" class="form-control" onchange="applyCentrality(this.value)">
+              <option value="none">None</option>
+              <option value="degree">Degree Centrality</option>
+              <option value="betweenness">Betweenness</option>
+              <option value="risk">Risk Score</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card graph-viz-card">
+          <div id="fraud-graph-svg"></div>
+          <div class="graph-legend">
+            <span class="gleg-item"><span class="gleg-dot scammer-dot"></span>Scammer</span>
+            <span class="gleg-item"><span class="gleg-dot mule-dot"></span>Mule</span>
+            <span class="gleg-item"><span class="gleg-dot victim-dot"></span>Victim</span>
+            <span class="gleg-item"><span class="gleg-dot account-dot"></span>Account</span>
+            <span class="gleg-item"><span class="gleg-dot phone-dot"></span>Phone</span>
+          </div>
+          <!-- Timeline Slider -->
+          <div class="timeline-slider-wrap" style="background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px; border: 1px solid rgba(0,212,255,0.2); margin-top: 10px; display: flex; align-items: center; gap: 12px;">
+            <button class="btn btn-sm btn-ghost" id="graph-timeline-play" onclick="playGraphTimeline()">▶ Play</button>
+            <div style="flex:1;">
+              <label class="timeline-label">Timeline: <span id="graph-timeline-label-val" style="color: #00d4ff;">All Time</span></label>
+              <input type="range" id="graph-timeline" min="0" max="100" value="100" class="slider" style="width: 100%;" oninput="filterGraphTimeline(this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card node-detail-card" id="node-detail-card">
+          <h2>Entity Details</h2>
+          <div class="node-placeholder" id="node-placeholder"><p>Click a node to view entity details and connections.</p></div>
+          <div class="node-detail-inner hidden" id="node-detail-inner">
+            <div class="node-avatar" id="nd-avatar">?</div>
+            <div class="nd-name" id="nd-name">—</div>
+            <div class="nd-type" id="nd-type">—</div>
+            <div class="nd-props" id="nd-props"></div>
+            
+            <div style="margin-top: 12px; margin-bottom: 12px;">
+              <h4 style="font-size: 11px; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px;">Connected Nodes (<span id="nd-connections-count">0</span>)</h4>
+              <ul id="nd-connections-list" style="list-style: none; padding: 0; margin: 0; font-size: 12px; max-height: 120px; overflow-y: auto;"></ul>
+            </div>
+
+            <div class="nd-actions" style="display: flex; flex-direction: column; gap: 8px;">
+              <button class="btn btn-primary btn-sm btn-full" onclick="switchTab('cases')">📁 Open in Case Manager</button>
+              <button class="btn btn-ghost btn-sm btn-full" onclick="switchTab('geo')">🗺️ Locate on Map</button>
+              <button class="btn btn-ghost btn-sm btn-full" onclick="switchTab('threat')">🛡️ Open Threat Intel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ GEO INTELLIGENCE ══════════════════ -->
+    <section class="tab-panel" id="panel-geo" aria-label="Geospatial Crime Intelligence">
+      <div class="panel-header">
+        <h1>Geospatial Crime Intelligence</h1>
+        <div class="panel-header-actions" style="display: flex; gap: 8px; align-items: center;">
+          <input type="text" id="geo-search" class="form-control-sm" placeholder="Search case/keyword..." onkeyup="if(event.key === 'Enter') fetchGeoData()" style="width: 200px; background: rgba(15,23,42,0.6); color: white; border: 1px solid rgba(0,212,255,0.3); border-radius: 4px; padding: 4px 8px;" />
+          <button class="btn btn-sm btn-ghost" onclick="exportGeoReport('csv')">📊 Export CSV</button>
+          <button class="btn btn-sm btn-ghost" onclick="exportGeoReport('pdf')">📑 Export PDF</button>
+        </div>
+      </div>
+      
+      <!-- Filters Bar -->
+      <div class="geo-filters" style="display: flex; gap: 12px; margin-bottom: 16px; align-items: center; background: rgba(15,23,42,0.8); padding: 12px; border-radius: 8px; border: 1px solid rgba(0,212,255,0.1);">
+        <select class="form-control-sm" id="geo-crime-type" onchange="fetchGeoData()">
+          <option value="">All Crime Types</option>
+          <option value="cyber">Cyber</option>
+          <option value="ficn">FICN</option>
+          <option value="arrest">Digital Arrest</option>
+          <option value="scam">Scam</option>
+          <option value="fraud_ring">Fraud Ring</option>
+        </select>
+        <select class="form-control-sm" id="geo-severity" onchange="fetchGeoData()">
+          <option value="">All Severities</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select class="form-control-sm" id="geo-district" onchange="fetchGeoData()">
+          <option value="">All Districts</option>
+          <option value="Mumbai Suburban">Mumbai</option>
+          <option value="New Delhi">New Delhi</option>
+          <option value="Bangalore Urban">Bengaluru</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <option value="Jamtara">Jamtara</option>
+          <option value="Nuh">Mewat</option>
+        </select>
+        <select class="form-control-sm" id="geo-time-range" onchange="fetchGeoData()">
+          <option value="7d">Last 7 Days</option>
+          <option value="30d">Last 30 Days</option>
+          <option value="180d" selected>Last 6 Months</option>
+        </select>
+        <button class="btn btn-sm btn-primary" onclick="fetchGeoData()">Refresh</button>
+      </div>
+
+      <div class="geo-layout">
+        <div class="card geo-map-card">
+          <div class="map-layer-controls" style="display: flex; justify-content: space-between; padding-bottom: 10px;">
+            <div id="geo-layer-toggles">
+              <button class="layer-btn active" id="btn-cluster" onclick="toggleMapMode('cluster')">Clusters</button>
+              <button class="layer-btn" id="btn-heat" onclick="toggleMapMode('heat')">Heatmap</button>
+            </div>
+            <!-- Timeline Player -->
+            <div class="timeline-controls" style="display: flex; gap: 8px; align-items: center; background: rgba(0,0,0,0.3); padding: 4px 12px; border-radius: 20px;">
+              <button class="btn btn-sm btn-ghost" id="timeline-play" onclick="playTimeline()">▶ Play Timeline</button>
+              <span id="timeline-date-display" style="font-size: 12px; color: #00d4ff;"></span>
+            </div>
+          </div>
+          <div id="crime-map" style="height:480px;border-radius:12px;overflow:hidden;"></div>
+        </div>
+        <div class="geo-sidebar">
+          <div class="card">
+            <h2>Dynamic Hotspots</h2>
+            <div class="hotspot-list" id="hotspot-list">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Incident Details Modal -->
+    <div id="incident-details-modal" class="modal-overlay hidden">
+      <div class="modal-content" style="max-width: 450px;">
+        <div class="modal-header">
+          <h2>Incident Forensics</h2>
+          <button class="close-btn" onclick="closeIncidentModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <div style="background: rgba(15,23,42,0.8); border: 1px solid rgba(0,212,255,0.2); border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+            <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase;">Case ID</div>
+            <div id="inc-case-id" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #00d4ff; margin-bottom: 12px;"></div>
+            
+            <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase;">Title</div>
+            <div id="inc-title" style="font-size: 15px; font-weight: 600; color: white; margin-bottom: 12px;"></div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+              <div>
+                <div style="font-size: 11px; color: #94a3b8;">Crime Type</div>
+                <div id="inc-type" style="color: white; text-transform: capitalize;"></div>
+              </div>
+              <div>
+                <div style="font-size: 11px; color: #94a3b8;">Severity</div>
+                <div id="inc-severity" style="text-transform: capitalize; font-weight: 600;"></div>
+              </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div>
+                <div style="font-size: 11px; color: #94a3b8;">Location</div>
+                <div id="inc-location" style="color: white;"></div>
+              </div>
+              <div>
+                <div style="font-size: 11px; color: #94a3b8;">Reported Date</div>
+                <div id="inc-date" style="color: white;"></div>
+              </div>
+            </div>
+          </div>
+          
+          <button class="btn btn-primary btn-full" onclick="openCaseFromIncident()">📁 Open in Case Manager</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ CITIZEN SHIELD ══════════════════ -->
+    <section class="tab-panel" id="panel-citizen" aria-label="Citizen Fraud Shield">
+      <div class="panel-header">
+        <h1>Citizen Fraud Shield — KAVACH</h1>
+        <div class="panel-header-actions">
+          <select id="language-select" class="form-control-sm" onchange="changeLanguage(this.value)">
+            <option value="en">English</option><option value="hi">हिंदी</option><option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option><option value="bn">বাংলা</option><option value="mr">मराठी</option>
+            <option value="gu">ગુજરાતી</option><option value="kn">ಕನ್ನಡ</option><option value="ml">മലയാളം</option>
+          </select>
+          <button class="btn btn-sm btn-danger" id="escalate-officer-btn" onclick="escalateComplaintToOfficer()">👮 Escalate to Officer</button>
+        </div>
+      </div>
+
+      <!-- QUICK ACTION CARDS ROW -->
+      <div class="kavach-quick-actions" id="kavach-quick-actions">
+        <button class="kavach-action-card" onclick="triggerQuickAction('suspicious_call')">
+          <div class="kac-icon">📞</div><div class="kac-label">Suspicious Call</div><div class="kac-sub">Analyze voice scam</div>
+        </button>
+        <button class="kavach-action-card" onclick="triggerQuickAction('sms_analysis')">
+          <div class="kac-icon">💬</div><div class="kac-label">Analyze SMS</div><div class="kac-text links">Check text links</div>
+        </button>
+        <button class="kavach-action-card" onclick="triggerQuickAction('qr_code')">
+          <div class="kac-icon">📷</div><div class="kac-label">Scan QR</div><div class="kac-sub">Verify payment QR</div>
+        </button>
+        <button class="kavach-action-card" onclick="triggerQuickAction('currency')">
+          <div class="kac-icon">💵</div><div class="kac-label">Scan Notes</div><div class="kac-sub">Detect counterfeit</div>
+        </button>
+        <button class="kavach-action-card" onclick="triggerQuickAction('website_link')">
+          <div class="kac-icon">🔗</div><div class="kac-label">Check URL</div><div class="kac-sub">Phishing scanner</div>
+        </button>
+        <button class="kavach-action-card" onclick="triggerQuickAction('upload_evidence')">
+          <div class="kac-icon">📎</div><div class="kac-label">Evidence</div><div class="kac-sub">Upload screenshots</div>
+        </button>
+        <button class="kavach-action-card kac-danger" onclick="triggerQuickAction('digital_arrest')">
+          <div class="kac-icon">🚨</div><div class="kac-label">Digital Arrest</div><div class="kac-sub">High priority</div>
+        </button>
+        <button class="kavach-action-card kac-emergency" onclick="triggerQuickAction('emergency')">
+          <div class="kac-icon">🆘</div><div class="kac-label">Emergency</div><div class="kac-sub">1930 / Police</div>
+        </button>
+      </div>
+
+      <div class="citizen-layout-v2">
+
+        <!-- LEFT: Main Chat + Analysis -->
+        <div class="citizen-main-col">
+
+          <!-- CHAT CARD -->
+          <div class="card citizen-chat-card">
+            <div class="chat-header">
+              <div class="chat-avatar">🛡</div>
+              <div class="chat-info">
+                <div class="chat-name">KAVACH — AI Fraud Safety Assistant</div>
+                <div class="chat-status"><span class="status-dot online"></span> Online · Multilingual · AI-Powered</div>
+              </div>
+              <div class="session-risk-tracker" id="session-risk-tracker">
+                <div class="srt-label">Session Risk</div>
+                <div class="srt-bar"><div class="srt-fill" id="srt-fill" style="width:5%"></div></div>
+                <div class="srt-val" id="srt-val">Low</div>
+              </div>
+              <button class="btn btn-sm btn-ghost" onclick="clearChat()">↺ Reset</button>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="quick-actions">
+              <button class="quick-btn" onclick="quickPrompt('I received a call from someone claiming to be a CBI officer')">📞 CBI Call</button>
+              <button class="quick-btn" onclick="quickPrompt('Someone asked me to pay via UPI urgently')">💸 UPI Pressure</button>
+              <button class="quick-btn" onclick="quickPrompt('I was asked to stay on video call and not tell anyone')">📹 Video Arrest</button>
+              <button class="quick-btn" onclick="quickPrompt('I received a suspicious link via WhatsApp')">🔗 Suspicious Link</button>
+              <button class="quick-btn" onclick="quickPrompt('Someone is asking for my Aadhaar and OTP')">🪪 Aadhaar OTP</button>
+              <button class="quick-btn" onclick="quickPrompt('I already paid money to a scammer')">🆘 Already Paid</button>
+            </div>
+
+            <!-- File Preview Area (hidden by default) -->
+            <div id="kavach-file-preview" class="kavach-file-preview hidden">
+              <div class="kfp-header">
+                <span id="kfp-icon">📎</span>
+                <span id="kfp-name">file.jpg</span>
+                <span id="kfp-size" style="color:var(--text-muted);font-size:11px"></span>
+                <button onclick="clearAttachment()" style="margin-left:auto;background:none;border:none;color:var(--accent-red);cursor:pointer;font-size:14px">✕</button>
+              </div>
+              <div id="kfp-preview-content"></div>
+            </div>
+
+            <!-- Modern Unified Input Row -->
+            <div class="modern-chat-input-wrapper">
+              <input type="file" id="kavach-file-input" accept="image/*,audio/*,video/*,.pdf,.docx" style="display:none" onchange="handleFileAttach(this)">
+              <input type="file" id="kavach-audio-input" accept="audio/*,video/*" style="display:none" onchange="handleAudioAttach(this)">
+              
+              <button class="modern-icon-btn" title="Attach file" onclick="document.getElementById('kavach-file-input').click()">📎</button>
+              <button class="modern-icon-btn" id="mic-btn" title="Record Voice" onclick="handleMicClick()">🎤</button>
+              <button class="modern-icon-btn" title="Emoji">😊</button>
+
+              <input type="text" id="citizen-chat-input" class="modern-chat-input" placeholder="Message KAVACH..." onkeydown="handleChatKey(event)" />
+              
+              <button class="modern-send-btn" onclick="sendCitizenMessage()">➤</button>
+            </div>
+          </div>
+
+          <!-- Complaints and Awareness moved to bottom tier -->
+
+          <!-- COMPLAINT ESCALATION FORM (hidden) -->
+          <div class="card kavach-escalate-form hidden" id="kavach-escalate-form">
+            <h2 style="margin-bottom:16px">📋 File Official Complaint</h2>
+            <div class="form-grid-2">
+              <div class="form-group"><label>Incident Type</label><select class="form-control" id="comp-category">
+                <option>Digital Arrest Scam</option><option>UPI/Payment Fraud</option><option>Phishing/Smishing</option>
+                <option>Identity Theft</option><option>Investment Fraud</option><option>Counterfeit Currency</option><option>Other</option>
+              </select></div>
+              <div class="form-group"><label>Date of Incident</label><input class="form-control" type="date" id="comp-date" /></div>
+              <div class="form-group"><label>Financial Loss (₹)</label><input class="form-control" type="number" id="comp-loss" placeholder="0 if none" /></div>
+              <div class="form-group"><label>Suspect Phone Number</label><input class="form-control" id="comp-suspect-phone" placeholder="+91-XXXXXXXXXX" /></div>
+              <div class="form-group"><label>Suspect UPI / Account</label><input class="form-control" id="comp-suspect-upi" placeholder="Optional" /></div>
+              <div class="form-group"><label>Your Name</label><input class="form-control" id="comp-name" placeholder="Full name" /></div>
+            </div>
+            <div class="form-group"><label>Incident Description</label>
+              <textarea class="form-control" id="comp-description" rows="4" placeholder="Describe what happened in detail..."></textarea>
+            </div>
+            <div class="kap-downloads" style="margin-top:12px">
+              <button class="btn btn-primary" onclick="submitOfficialComplaint()">📤 Submit Complaint</button>
+              <button class="btn btn-ghost" onclick="document.getElementById('kavach-escalate-form').classList.add('hidden')">Cancel</button>
+            </div>
+            <!-- Complaint Success Result -->
+            <div class="kavach-complaint-result hidden" id="kavach-complaint-result">
+              <div class="kcr-icon">✅</div>
+              <div class="kcr-id" id="kcr-id">COMP-XXXXXX</div>
+              <div class="kcr-msg">Your complaint has been registered and forwarded to the Cyber Crime Cell. An officer will contact you within 24 hours.</div>
+              <button class="btn btn-primary btn-sm" onclick="downloadComplaintReceipt()" style="margin-top:10px">⬇ Download Complaint Receipt (PDF)</button>
+            </div>
+          </div>
+
+          <!-- FIR Builder -->
+          <div class="fir-builder hidden" id="fir-builder">
+            <div class="fir-header">📄 Auto-FIR Builder — AI detected a reportable incident</div>
+            <div class="fir-fields">
+              <div class="form-group"><label>Incident Type</label><input class="form-control" id="fir-type" placeholder="Digital Arrest Scam" /></div>
+              <div class="form-group"><label>Date & Time</label><input class="form-control" id="fir-datetime" /></div>
+              <div class="form-group"><label>Accused Number</label><input class="form-control" id="fir-number" placeholder="Caller's number" /></div>
+              <div class="form-group"><label>Loss Amount</label><input class="form-control" id="fir-loss" placeholder="₹ Amount (if any)" /></div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="submitFIR()">📤 Submit & Download FIR Receipt</button>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: Sidebar -->
+        <div class="citizen-right">
+          <div class="card">
+            <h2>Report to Authorities</h2>
+            <div class="report-options">
+              <a href="tel:1930" class="report-btn"><span class="report-icon">📞</span><div><div class="report-title">Cyber Helpline</div><div class="report-sub">Call 1930 · 24×7</div></div></a>
+              <a href="https://cybercrime.gov.in" target="_blank" class="report-btn"><span class="report-icon">🌐</span><div><div class="report-title">NCRB Portal</div><div class="report-sub">cybercrime.gov.in</div></div></a>
+              <a href="https://bankingombudsman.rbi.org.in" target="_blank" class="report-btn"><span class="report-icon">🏦</span><div><div class="report-title">RBI Banking Fraud</div><div class="report-sub">bankingombudsman.rbi</div></div></a>
+              <a href="mailto:incident@cert-in.org.in" class="report-btn"><span class="report-icon">🔐</span><div><div class="report-title">CERT-In</div><div class="report-sub">incident@cert-in.org.in</div></div></a>
+            </div>
+          </div>
+
+          <!-- AI ANALYSIS PANEL (Moved to right sidebar) -->
+          <div class="card kavach-analysis-panel" id="kavach-analysis-panel" style="margin-bottom:16px">
+            <div class="kap-header" style="margin-bottom:24px">
+              <h2 style="font-size:14px; margin:0">AI Analysis Status</h2>
+              <span class="kap-badge hidden" id="kap-risk-badge">—</span>
+            </div>
+
+            <!-- Progress Indicator -->
+            <div class="kap-progress" id="kap-progress" style="display:flex;justify-content:space-between;position:relative;background:transparent;border:none;margin-bottom:20px;padding:0 10px">
+              <!-- connecting line -->
+              <div style="position:absolute;top:15px;left:30px;right:30px;height:2px;background:rgba(255,255,255,0.1);z-index:0"></div>
+              
+              <div class="kap-step-v2 active" id="kprog-upload" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                <div class="step-icon" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid var(--bg-card);transition:all 0.3s">📤</div>
+                <div style="font-size:10px;color:var(--text-muted)">Uploading</div>
+              </div>
+              <div class="kap-step-v2" id="kprog-analyze" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                <div class="step-icon" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid var(--bg-card);transition:all 0.3s">🔍</div>
+                <div style="font-size:10px;color:var(--text-muted)">Analyzing</div>
+              </div>
+              <div class="kap-step-v2" id="kprog-report" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                <div class="step-icon" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid var(--bg-card);transition:all 0.3s">📝</div>
+                <div style="font-size:10px;color:var(--text-muted)">Generating</div>
+              </div>
+              <div class="kap-step-v2" id="kprog-done" style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px">
+                <div class="step-icon" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid var(--bg-card);transition:all 0.3s">✅</div>
+                <div style="font-size:10px;color:var(--text-muted)">Completed</div>
+              </div>
+            </div>
+
+            <div id="kap-empty-state" style="text-align:center; padding: 24px; color: var(--text-muted); border: 1px dashed rgba(255,255,255,0.15); border-radius: 8px; font-size:12px; line-height:1.6">
+              No analysis in progress.<br>Upload evidence or ask a question to begin.
+            </div>
+
+            <div id="kap-results" class="hidden">
+              <div class="kap-grid" style="grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px">
+                <div class="kap-item"><div class="kap-lbl">Scam Type</div><div class="kap-val" id="kap-type" style="font-size:11px">—</div></div>
+                <div class="kap-item"><div class="kap-lbl">Risk Level</div><div class="kap-val" id="kap-risk" style="font-size:11px">—</div></div>
+              </div>
+              <div class="kap-reasoning-box" style="margin-bottom:10px; padding:10px; font-size:11px">
+                <div class="kap-lbl">AI Reasoning</div>
+                <div id="kap-reasoning">—</div>
+              </div>
+              <div class="kap-reasoning-box" style="padding:10px; font-size:11px">
+                <div class="kap-lbl">Recommended Action</div>
+                <div id="kap-action">—</div>
+              </div>
+
+              <!-- Download Buttons -->
+              <div class="kap-downloads" style="display:flex; flex-direction:column; gap:8px; margin-top:12px">
+                <button class="btn btn-sm btn-primary" onclick="downloadAnalysisReport()" style="width:100%">⬇ AI Analysis Report</button>
+                <div style="display:flex; gap:8px">
+                  <button class="btn btn-sm btn-ghost" onclick="downloadEvidenceSummary()" style="flex:1">📦 Evidence ZIP</button>
+                  <button class="btn btn-sm btn-ghost" id="kap-complaint-download" onclick="downloadComplaintReceipt()" style="display:none; flex:1">🧾 Receipt</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Impact moved to bottom tier -->
+        </div>
+      </div>
+      
+      <!-- BOTTOM TIER: 50% / 25% / 25% -->
+      <div class="citizen-bottom-row-v4">
+        <!-- My Complaints -->
+        <div class="card" style="margin-bottom:0">
+          <div class="card-header-row" style="margin-bottom:10px">
+            <h2 style="font-size:14px; margin:0">My Complaints</h2>
+            <button class="btn btn-sm btn-ghost" onclick="loadMyComplaints()">↺ Refresh</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-bottom:12px">View your submitted complaints and their status</div>
+          <div id="kavach-complaints-list" style="max-height:160px;overflow-y:auto;border:1px solid var(--border-base);border-radius:var(--border-radius-sm);background:var(--bg-surface)">
+            <div style="color:var(--text-muted);font-size:12px;text-align:center;padding:16px">Login to view your complaints</div>
+          </div>
+        </div>
+
+        <!-- Fraud Awareness -->
+        <div class="card" style="margin-bottom:0">
+          <h2 style="font-size:14px; margin:0; margin-bottom:16px">Fraud Awareness</h2>
+          <div class="awareness-items" style="display:flex;flex-direction:column;gap:12px">
+            <div class="awareness-item" style="display:flex;gap:12px;align-items:center"><div class="aw-icon" style="font-size:18px">🚨</div><div><div class="aw-title" style="font-size:11px;font-weight:700">Digital Arrest is FAKE</div><div class="aw-desc" style="font-size:10px;color:var(--text-muted)">No agency arrests via video call</div></div></div>
+            <div class="awareness-item" style="display:flex;gap:12px;align-items:center"><div class="aw-icon" style="font-size:18px">🔇</div><div><div class="aw-title" style="font-size:11px;font-weight:700">Never Stay Silent</div><div class="aw-desc" style="font-size:10px;color:var(--text-muted)">Tell family immediately — isolation is a tactic</div></div></div>
+            <div class="awareness-item" style="display:flex;gap:12px;align-items:center"><div class="aw-icon" style="font-size:18px">💳</div><div><div class="aw-title" style="font-size:11px;font-weight:700">No Instant Payments</div><div class="aw-desc" style="font-size:10px;color:var(--text-muted)">Agencies never demand UPI/cash transfer</div></div></div>
+            <div class="awareness-item" style="display:flex;gap:12px;align-items:center"><div class="aw-icon" style="font-size:18px">✅</div><div><div class="aw-title" style="font-size:11px;font-weight:700">Verify Independently</div><div class="aw-desc" style="font-size:10px;color:var(--text-muted)">Call official numbers from government websites</div></div></div>
+          </div>
+        </div>
+
+        <!-- Platform Impact -->
+        <div class="card stat-card-mini" style="margin-bottom:0">
+          <h2 style="font-size:14px; margin:0; margin-bottom:16px">Platform Impact</h2>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="mini-val">1.2M+</div><div class="mini-lbl">Consultations</div></div>
+            <div class="mini-stat"><div class="mini-val">₹847 Cr</div><div class="mini-lbl">Prevented</div></div>
+            <div class="mini-stat"><div class="mini-val">12</div><div class="mini-lbl">Languages</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════ CASE MANAGEMENT ══════════════════ -->
+    <section class="tab-panel" id="panel-cases" aria-label="Case Management">
+      <div class="panel-header">
+        <h1>Investigation Case Management</h1>
+        <div class="panel-header-actions">
+          <button class="btn btn-sm btn-ghost" onclick="exportCaseReport()">📊 Export All Cases</button>
+          <button class="btn btn-sm btn-primary" onclick="openNewCase()">+ New Case</button>
+        </div>
+      </div>
+
+      <div class="cases-layout">
+        <!-- Case List -->
+        <div class="card cases-list-card">
+          <div class="card-header-row">
+            <h2>Active Investigations</h2>
+            <div class="case-filters" style="display: flex; gap: 10px; align-items: center;">
+              <input type="text" id="case-search-input" class="form-control" placeholder="Search cases..." oninput="CaseManager.searchCases(this.value)" style="width: 200px; padding: 5px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 4px;" />
+              <button class="case-filter-btn active" onclick="CaseManager.filterCases('all',this)">All</button>
+              <button class="case-filter-btn" onclick="CaseManager.filterCases('critical',this)">Critical</button>
+              <button class="case-filter-btn" onclick="CaseManager.filterCases('active',this)">Active</button>
+              <button class="case-filter-btn" onclick="CaseManager.filterCases('pending',this)">Pending</button>
+            </div>
+          </div>
+          <div class="case-list" id="case-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Case Detail -->
+        <div class="card case-detail-card" id="case-detail-card">
+          <div class="case-detail-placeholder" id="case-detail-placeholder">
+            <div class="placeholder-icon">📁</div>
+            <p>Select a case from the list to view full investigation details.</p>
+          </div>
+          <div class="case-detail-inner hidden" id="case-detail-inner">
+            <div class="case-header-detail">
+              <div class="case-id-badge" id="cd-id">CASE-2024-0001</div>
+              <div class="case-status-badge" id="cd-status">Active</div>
+            </div>
+            <div class="cd-title" id="cd-title">—</div>
+            <div class="case-meta-row">
+              <span id="cd-date">—</span>
+              <span id="cd-agency">—</span>
+              <span id="cd-officer">—</span>
+            </div>
+
+            <!-- Evidence Timeline -->
+            <div class="evidence-section">
+              <h3>Evidence Timeline</h3>
+              <div class="evidence-timeline" id="evidence-timeline">
+                <!-- populated by JS -->
+              </div>
+            </div>
+
+            <!-- Case Analytics -->
+            <div class="case-analytics">
+              <canvas id="chart-case-activity" height="80"></canvas>
+            </div>
+
+            <!-- FIR Draft -->
+            <div class="fir-section">
+              <div class="card-header-row">
+                <h3>Auto-Generated FIR Draft</h3>
+                <button class="btn btn-sm btn-primary" onclick="CaseManager.downloadFIR()">⬇ Download FIR</button>
+              </div>
+              <div class="fir-draft" id="fir-draft">
+                <!-- populated by JS -->
+              </div>
+            </div>
+
+            <!-- Inter-agency -->
+            <div class="interagency-section">
+              <h3>Inter-Agency Collaboration</h3>
+              <div class="agency-chips" id="agency-chips">
+                <!-- populated by JS -->
+              </div>
+              <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="CaseManager.addAgency()">+ Invite Agency</button>
+            </div>
+
+            <div class="case-actions-bar">
+              <button class="btn btn-primary" onclick="CaseManager.escalateCase()">⬆ Escalate</button>
+              <button class="btn btn-warning" onclick="CaseManager.closeCase()">✓ Close Case</button>
+              <button class="btn btn-danger" onclick="CaseManager.deleteCase()">🗑 Delete</button>
+              <button class="btn btn-ghost" onclick="CaseManager.shareCase()">📤 Share</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Case Stats -->
+        <div class="card case-stats-card">
+          <h2>Case Analytics</h2>
+          <canvas id="chart-case-stats" height="160"></canvas>stats" height="160"></canvas>
+          <div class="case-stat-grid" id="case-stat-grid">
+            <div class="cs-item"><div class="cs-val" id="cs-total">127</div><div class="cs-lbl">Total Cases</div></div>
+            <div class="cs-item"><div class="cs-val" id="cs-solved">89</div><div class="cs-lbl">Solved</div></div>
+            <div class="cs-item"><div class="cs-val" id="cs-pending">23</div><div class="cs-lbl">Pending</div></div>
+            <div class="cs-item"><div class="cs-val" id="cs-arrests">47</div><div class="cs-lbl">Arrests</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ THREAT ENGINE ══════════════════ -->
+    <section class="tab-panel" id="panel-threat" aria-label="Threat Intelligence Engine">
+      <div class="panel-header">
+        <h1>Threat Intelligence Engine</h1>
+        <div class="panel-header-actions">
+          <button class="btn btn-sm btn-ghost" onclick="exportThreatHistory('csv')">📄 Export CSV</button>
+          <button class="btn btn-sm btn-ghost" onclick="exportThreatHistory('pdf')">📄 Export PDF</button>
+        </div>
+      </div>
+      
+      <!-- Target Scanner -->
+      <div class="card" style="margin-bottom: 20px;">
+        <h2>Target Scanner</h2>
+        <div style="display: flex; gap: 10px; align-items: center; margin-top: 10px;">
+          <select id="threat-input-type" class="form-input" style="width: 150px;">
+            <option value="IP">IP Address</option>
+            <option value="URL">URL</option>
+            <option value="Domain">Domain</option>
+            <option value="Phone">Phone</option>
+            <option value="Email">Email</option>
+          </select>
+          <input type="text" id="threat-input-value" class="form-input" placeholder="Enter target to scan..." style="flex: 1;" />
+          <button class="btn btn-primary" id="btn-threat-scan" onclick="executeThreatScan()">Scan Target</button>
+        </div>
+        <div id="threat-scan-loading" style="display: none; margin-top: 15px; color: var(--text-secondary);">
+          <span class="spinner"></span> Scanning target using <span class="badge ai-badge" style="display:inline-block;">Gemini</span>...
+        </div>
+        <div id="threat-scan-error" style="display: none; margin-top: 15px; color: var(--accent-red);"></div>
+      </div>
+
+      <!-- Scan Results -->
+      <div class="threat-header" id="threat-scan-results" style="display: none; margin-bottom: 20px;">
+        <div class="threat-score-card">
+          <div class="threat-score-label">Threat Score</div>
+          <div class="threat-score-value" id="res-threat-score">--</div>
+          <div class="threat-trend" id="res-threat-risk">--</div>
+        </div>
+        <div class="card" style="flex: 1;">
+          <h2>AI Analysis Summary <span id="res-threat-provider" class="badge ai-badge" style="float: right;"></span></h2>
+          <p id="res-threat-summary" style="margin-top: 10px; color: var(--text-secondary);"></p>
+          <h3 style="margin-top: 15px; font-size: 14px;">Recommendation</h3>
+          <p id="res-threat-recommendation" style="color: var(--accent-cyan);"></p>
+        </div>
+      </div>
+
+      <!-- Scan History Table -->
+      <div class="card full-width">
+        <div class="card-header-row">
+          <h2>Scan History</h2>
+          <div style="display: flex; gap: 10px;">
+             <input type="text" id="threat-search" class="form-input form-input-sm" placeholder="Search..." onkeyup="if(event.key === 'Enter') loadThreatHistory(1)" />
+             <select id="threat-filter-risk" class="form-input form-input-sm" onchange="loadThreatHistory(1)">
+               <option value="">All Risks</option>
+               <option value="Critical">Critical</option>
+               <option value="High">High</option>
+               <option value="Medium">Medium</option>
+               <option value="Low">Low</option>
+             </select>
+             <select id="threat-filter-type" class="form-input form-input-sm" onchange="loadThreatHistory(1)">
+               <option value="">All Types</option>
+               <option value="IP">IP</option>
+               <option value="URL">URL</option>
+               <option value="Domain">Domain</option>
+               <option value="Phone">Phone</option>
+               <option value="Email">Email</option>
+             </select>
+             <button class="btn btn-sm btn-ghost" onclick="loadThreatHistory(1)">🔍 Filter</button>
+          </div>
+        </div>
+        
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Target</th>
+                <th>Type</th>
+                <th>Score</th>
+                <th>Risk</th>
+                <th>Provider</th>
+                <th>Analyst</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="threat-history-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="threat-pagination" style="margin-top: 15px; display: flex; gap: 10px; justify-content: flex-end;">
+          <!-- Pagination -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Threat Details Modal -->
+    <div id="threat-modal" class="modal-overlay" style="display: none;">
+      <div class="modal-content" style="max-width: 600px;">
+        <div class="modal-header">
+          <h2 id="modal-threat-title">Threat Details</h2>
+          <button class="btn-close" onclick="closeThreatModal()">×</button>
+        </div>
+        <div class="modal-body" id="modal-threat-body" style="color: var(--text-secondary); line-height: 1.5;">
+           <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ OFFICER COPILOT ══════════════════ -->
+    <section class="tab-panel" id="panel-copilot" aria-label="Officer AI Copilot">
+      <div class="panel-header">
+        <h1>Officer AI Copilot</h1>
+        <div class="panel-header-actions">
+          <span class="badge-info">Model: DRISHTI-LLM-v3 · RAG Enabled</span>
+          <button class="btn btn-sm btn-ghost" onclick="clearCopilot()">🗑 Clear Chat</button>
+        </div>
+      </div>
+      <div class="copilot-layout">
+        <div class="copilot-chat">
+          <div class="chat-window" id="copilot-chat-window">
+            <div class="chat-msg msg-agent">Hello Officer Sharma. I am connected to the Agent Bus. I can summarise investigations, search the evidence graph, or draft FIRs. How can I assist you today?</div>
+          </div>
+          <div class="chat-input-bar">
+            <input type="text" id="copilot-input" class="form-control" placeholder="Ask Copilot about a case, number, or fraud pattern..." onkeypress="if(event.key==='Enter') sendCopilotMsg()" />
+            <button class="btn btn-primary" onclick="sendCopilotMsg()">Send</button>
+          </div>
+        </div>
+        <div class="copilot-sidebar card">
+          <h2>Suggested Queries</h2>
+          <div class="quick-prompts-list">
+            <button class="quick-prompt-btn" onclick="sendCopilotMsg('Summarise the active digital arrest case in Mumbai.')">Summarise active Mumbai case</button>
+            <button class="quick-prompt-btn" onclick="sendCopilotMsg('Find all bank accounts linked to +91 98765 43210.')">Trace accounts for +91 98765...</button>
+            <button class="quick-prompt-btn" onclick="sendCopilotMsg('Draft an FIR for Case CASE-2024-0001.')">Draft FIR for active case</button>
+            <button class="quick-prompt-btn" onclick="sendCopilotMsg('What are the latest fraud trends in UP East?')">Show fraud trends in UP</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ADMIN AI MONITOR ══════════════════ -->
+    <section class="tab-panel" id="panel-ai-monitor" aria-label="Admin AI Monitor">
+      <div class="panel-header">
+        <h1>Admin AI Monitor</h1>
+        <div class="panel-header-actions">
+          <button class="btn btn-sm btn-ghost" onclick="amExport('csv')">⬇ CSV</button>
+          <button class="btn btn-sm btn-ghost" onclick="amExport('pdf')">⬇ PDF</button>
+          <button class="btn btn-sm btn-primary" onclick="amRunHealthCheck()">⚡ Health Check</button>
+        </div>
+      </div>
+      <div class="am-layout">
+        <!-- KPI Strip -->
+        <div class="am-kpi-strip">
+          <div class="am-kpi-card"><div class="am-kpi-icon">👤</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-users">—</div><div class="am-kpi-label">Active Users</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">📡</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-reqs">—</div><div class="am-kpi-label">Requests Today</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">🔗</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-alerts">—</div><div class="am-kpi-label">Fusion Alerts</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">📈</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-preds">—</div><div class="am-kpi-label">Prediction Runs</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">🚨</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-threats">—</div><div class="am-kpi-label">Threat Scans</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">🛡</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-arrests">—</div><div class="am-kpi-label">Arrest Scans</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">₹</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-counterfeit">—</div><div class="am-kpi-label">Counterfeit Scans</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">⊕</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-geo">—</div><div class="am-kpi-label">Geo Queries</div></div></div>
+          <div class="am-kpi-card"><div class="am-kpi-icon">◎</div><div class="am-kpi-body"><div class="am-kpi-val" id="am-stat-fraud">—</div><div class="am-kpi-label">Graph Queries</div></div></div>
+        </div>
+        <!-- System Health + AI Providers -->
+        <div class="am-row-2">
+          <div class="card am-health-card">
+            <div class="card-header"><h2>System Health</h2><span class="card-subtitle" id="am-last-hb">—</span></div>
+            <div id="am-health-grid" class="am-health-grid"></div>
+          </div>
+          <div class="card am-providers-card">
+            <div class="card-header"><h2>AI Provider Status</h2></div>
+            <div id="am-providers-list" class="am-providers-list"></div>
+          </div>
+        </div>
+        <!-- Charts -->
+        <div class="am-row-3">
+          <div class="card am-chart-card"><div class="card-header"><h2>API Latency (ms)</h2></div><canvas id="chart-am-latency" height="120"></canvas></div>
+          <div class="card am-chart-card"><div class="card-header"><h2>Requests / Errors Per Min</h2></div><canvas id="chart-am-reqs" height="120"></canvas></div>
+          <div class="card am-chart-card"><div class="card-header"><h2>AI Provider Success Rate</h2></div><canvas id="chart-am-ai" height="120"></canvas></div>
+        </div>
+        <!-- Resources -->
+        <div class="am-row-4">
+          <div class="card am-resource-card">
+            <div class="card-header"><h2>System Resources</h2></div>
+            <div class="am-resource-grid">
+              <div class="am-res-item"><div class="am-res-label">CPU Load</div><div class="am-res-bar"><div class="am-res-fill cpu" id="am-cpu-bar"></div></div><div class="am-res-val" id="am-cpu-val">—</div></div>
+              <div class="am-res-item"><div class="am-res-label">Memory Usage</div><div class="am-res-bar"><div class="am-res-fill mem" id="am-mem-bar"></div></div><div class="am-res-val" id="am-mem-val">—</div></div>
+              <div class="am-res-item"><div class="am-res-label">AI Success Rate</div><div class="am-res-bar"><div class="am-res-fill ai" id="am-ai-bar"></div></div><div class="am-res-val" id="am-ai-val">—</div></div>
+              <div class="am-res-item"><div class="am-res-label">Fallback Rate</div><div class="am-res-bar"><div class="am-res-fill fall" id="am-fall-bar"></div></div><div class="am-res-val" id="am-fall-val">—</div></div>
+            </div>
+            <div class="am-uptime-row">
+              <span>Node: <strong id="am-node-ver">—</strong></span>
+              <span>Uptime: <strong id="am-uptime">—</strong></span>
+              <span>Audit Today: <strong id="am-audit-today">—</strong></span>
+            </div>
+          </div>
+        </div>
+        <!-- Audit Log -->
+        <div class="card am-audit-card">
+          <div class="card-header">
+            <h2>Audit Log</h2>
+            <div class="am-audit-controls">
+              <input type="text" id="am-audit-search" class="form-control-sm" placeholder="Search user / action…" oninput="amSearchAudit(this.value)" />
+              <select id="am-audit-module" class="form-control-sm" onchange="amFilterAudit()">
+                <option value="">All Modules</option>
+                <option value="Auth">Auth</option><option value="Cases">Cases</option><option value="Fusion">Fusion</option>
+                <option value="Predict">Predict</option><option value="Geo">Geo</option><option value="Graph">Graph</option>
+                <option value="Currency">Currency</option><option value="Scam">Scam</option>
+                <option value="Admin">Admin</option><option value="System">System</option>
+              </select>
+              <select id="am-audit-severity" class="form-control-sm" onchange="amFilterAudit()">
+                <option value="">All Severity</option>
+                <option value="info">Info</option><option value="warning">Warning</option><option value="critical">Critical</option>
+              </select>
+              <button class="btn btn-sm btn-ghost" onclick="amExport('csv')">⬇ CSV</button>
+            </div>
+          </div>
+          <div class="am-audit-table-wrap">
+            <table class="am-audit-table" id="am-audit-table">
+              <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Module</th><th>IP</th><th>Status</th><th>Severity</th></tr></thead>
+              <tbody id="am-audit-body"><tr><td colspan="7" class="am-empty">Loading audit log…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="am-audit-footer">
+            <span id="am-audit-count">— records</span>
+            <div class="am-pagination">
+              <button class="btn btn-sm btn-ghost" onclick="amAuditPrev()">← Prev</button>
+              <span id="am-page-info">Page 1</span>
+              <button class="btn btn-sm btn-ghost" onclick="amAuditNext()">Next →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ ARCHITECTURE ══════════════════ -->
+    <section class="tab-panel" id="panel-arch" aria-label="System Architecture">
+      <div class="panel-header"><h1>System Architecture — DRISHTI v3.0</h1></div>
+      <div class="arch-content">
+        <div class="arch-diagram card">
+          <h2>Multi-Agent AI Platform Architecture</h2>
+          <div class="arch-layers">
+            <div class="arch-layer"><div class="arch-layer-title">DATA INGESTION LAYER</div><div class="arch-nodes"><div class="arch-node">📡 Telecom CDR</div><div class="arch-node">🏦 Banking APIs</div><div class="arch-node">📋 NCRP Portal</div><div class="arch-node">📷 Camera/CV</div><div class="arch-node">💬 Social Signals</div><div class="arch-node">🌑 Dark Web Intel</div></div></div>
+            <div class="arch-arrow-row">↓ ↓ ↓ ↓ ↓ ↓</div>
+            <div class="arch-layer ai-layer"><div class="arch-layer-title">MULTI-AGENT AI INTELLIGENCE LAYER</div><div class="arch-nodes"><div class="arch-node nlp">🧠 NLP/LLM<br/><small>Scam Script</small></div><div class="arch-node cv">👁 CV ResNet-152<br/><small>FICN Analysis</small></div><div class="arch-node graph-ai">◎ Graph AI<br/><small>Fraud Rings</small></div><div class="arch-node geo-ai">🗺 GeoAI<br/><small>Crime Hotspot</small></div><div class="arch-node">🎙 Speech AI<br/><small>Voice Clone</small></div><div class="arch-node">📈 LSTM<br/><small>Prediction</small></div><div class="arch-node">🔗 Fusion Agent<br/><small>Correlation</small></div></div></div>
+            <div class="arch-arrow-row">↓ ↓ ↓ ↓ ↓ ↓ ↓</div>
+            <div class="arch-layer xai-layer"><div class="arch-layer-title">EXPLAINABLE AI (XAI) LAYER</div><div class="arch-nodes"><div class="arch-node">⚖ SHAP Values</div><div class="arch-node">🔍 LIME</div><div class="arch-node">📊 Feature Attribution</div><div class="arch-node">📋 Audit Trails</div><div class="arch-node">🏛 Court-Ready Reports</div></div></div>
+            <div class="arch-arrow-row">↓ ↓ ↓ ↓ ↓</div>
+            <div class="arch-layer"><div class="arch-layer-title">INTEGRATION & FUSION LAYER</div><div class="arch-nodes"><div class="arch-node">⚡ Apache Kafka</div><div class="arch-node">🔴 Redis Cache</div><div class="arch-node">◎ Neo4j Graph DB</div><div class="arch-node">🔍 Elasticsearch</div><div class="arch-node">🛡 RBAC Auth</div></div></div>
+            <div class="arch-arrow-row">↓ ↓ ↓ ↓ ↓</div>
+            <div class="arch-layer output-layer"><div class="arch-layer-title">CONSUMER INTERFACES</div><div class="arch-nodes"><div class="arch-node">⬡ Law Enforcement</div><div class="arch-node">🏦 Banking POS</div><div class="arch-node">👤 Citizen KAVACH</div><div class="arch-node">🏛 MHA/NCRB Feed</div><div class="arch-node">📱 WhatsApp/IVR</div></div></div>
+          </div>
+        </div>
+
+        <div class="arch-side">
+          <div class="card">
+            <h2>Model Performance</h2>
+            <div class="perf-metrics">
+              <div class="perf-item"><div class="perf-name">Scam Detection Precision</div><div class="perf-bar-wrap"><div class="perf-bar" style="width:94.2%"></div><span>94.2%</span></div></div>
+              <div class="perf-item"><div class="perf-name">Scam Detection Recall</div><div class="perf-bar-wrap"><div class="perf-bar" style="width:91.7%"></div><span>91.7%</span></div></div>
+              <div class="perf-item"><div class="perf-name">FICN CV Accuracy</div><div class="perf-bar-wrap"><div class="perf-bar" style="width:98.7%"></div><span>98.7%</span></div></div>
+              <div class="perf-item"><div class="perf-name">Fraud Ring Detection F1</div><div class="perf-bar-wrap"><div class="perf-bar" style="width:89.3%"></div><span>89.3%</span></div></div>
+              <div class="perf-item"><div class="perf-name">Prediction Accuracy</div><div class="perf-bar-wrap"><div class="perf-bar" style="width:89.3%"></div><span>89.3%</span></div></div>
+              <div class="perf-item"><div class="perf-name">False Positive Rate</div><div class="perf-bar-wrap"><div class="perf-bar warn-bar" style="width:3.2%"></div><span>3.2%</span></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Compliance & Legal</h2>
+            <div class="compliance-list">
+              <div class="compliance-item pass">✓ IT Act 2000 — Section 66C/D</div>
+              <div class="compliance-item pass">✓ DPDP Act 2023</div>
+              <div class="compliance-item pass">✓ RBI Cybersecurity Guidelines</div>
+              <div class="compliance-item pass">✓ CERT-In Incident Reporting</div>
+              <div class="compliance-item pass">✓ Evidence exportable for FIR/Court</div>
+              <div class="compliance-item pass">✓ SHAP-based XAI Auditability</div>
+              <div class="compliance-item pass">✓ End-to-end TLS 1.3 Encryption</div>
+              <div class="compliance-item pass">✓ RBAC + Full Audit Trails</div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Platform Scale</h2>
+            <div class="scale-grid">
+              <div class="scale-item"><div class="scale-val">10M+</div><div class="scale-lbl">Calls/Day</div></div>
+              <div class="scale-item"><div class="scale-val">28</div><div class="scale-lbl">States</div></div>
+              <div class="scale-item"><div class="scale-val">99.9%</div><div class="scale-lbl">Uptime SLA</div></div>
+              <div class="scale-item"><div class="scale-val">&lt;2s</div><div class="scale-lbl">Alert Latency</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════ AI MONITOR (ADMIN) ═══════════════════════════════ -->
+    <div class="tab-panel" id="ai-monitor" role="tabpanel">
+      <div class="module-header">
+        <div>
+          <h2>AI Performance Monitor</h2>
+          <p>Real-time telemetry for all active AI inference models and endpoints.</p>
+        </div>
+        <button class="btn btn-outline" onclick="fetchAIMetrics()">Refresh Metrics</button>
+      </div>
+      <div class="kpi-grid" style="margin-bottom: 24px;">
+        <div class="kpi-card card">
+          <div class="kpi-title">Active Provider</div>
+          <div class="kpi-value" id="monitor-active-provider" style="color:var(--accent-purple)">--</div>
+        </div>
+        <div class="kpi-card card">
+          <div class="kpi-title">Active Model</div>
+          <div class="kpi-value" id="monitor-active-model" style="color:var(--accent-cyan)">--</div>
+        </div>
+        <div class="kpi-card card">
+          <div class="kpi-title">Total Requests</div>
+          <div class="kpi-value" id="monitor-total-requests">--</div>
+        </div>
+        <div class="kpi-card card">
+          <div class="kpi-title">Avg Inference Time</div>
+          <div class="kpi-value" id="monitor-avg-inference">--</div>
+        </div>
+      </div>
+      <div class="card" style="padding:24px;">
+        <h3>AI Status</h3>
+        <p>● <span id="monitor-status" style="color:var(--accent-green)">System Operational</span></p>
+        <p>● Fallback Active: <span id="monitor-fallback-status" style="color:var(--text-muted)">No</span></p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════ AI SETTINGS (ADMIN) ═══════════════════════════════ -->
+    <div class="tab-panel" id="ai-settings" role="tabpanel">
+      <div class="module-header">
+        <div>
+          <h2>AI Provider Settings</h2>
+          <p>Configure the global LLM Provider for all AI capabilities across DRISHTI.</p>
+        </div>
+      </div>
+      <div class="card" style="padding: 24px;">
+        <div class="form-group">
+          <label>Select Active AI Provider</label>
+          <select id="settings-provider-select" class="form-control" style="max-width: 400px; margin-bottom: 20px;">
+            <option value="Auto">Auto (Recommended)</option>
+            <option value="Gemini">Google Gemini</option>
+            <option value="OpenAI">OpenAI</option>
+            <option value="Offline Demo">Offline Demo</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="saveAIProvider()">Save Configuration</button>
+        <p id="settings-save-msg" style="margin-top:15px; color:var(--accent-green); display:none;">Configuration saved successfully.</p>
+      </div>
+    </div>
+  </div><!-- end tab-panels -->
+</main>
+
+<div class="toast-container" id="toast-container" role="status" aria-live="assertive"></div>
+
+<!-- New Case Modal -->
+<div class="modal-overlay hidden" id="new-case-modal">
+  <div class="modal-box">
+    <div class="modal-header"><h2>New Investigation Case</h2><button class="modal-close" onclick="closeModal('new-case-modal')">✕</button></div>
+    <div class="form-group"><label>Case Title</label><input id="nc-title" class="form-control" placeholder="e.g. Digital Arrest Ring — Mumbai 2024" /></div>
+    <div class="form-group"><label>Incident Type</label><select id="nc-type" class="form-control"><option>Digital Arrest Scam</option><option>Financial Fraud</option><option>FICN Distribution</option><option>Phishing Campaign</option><option>Investment Scam</option></select></div>
+    <div class="form-group"><label>Priority</label><select id="nc-priority" class="form-control"><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+    <div class="form-group"><label>Assigned Officer</label><input id="nc-officer" class="form-control" placeholder="Officer name / badge number" /></div>
+    <div class="form-group"><label>Initial Description</label><textarea id="nc-desc" class="form-control" rows="3" placeholder="Describe the incident..."></textarea></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('new-case-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="createNewCase()">Create Case</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fusion Alert Details Modal -->
+<div id="fusion-details-modal" class="modal-overlay hidden" style="z-index:9999;">
+  <div class="modal-card" style="max-width:800px; width:90%;">
+    <div class="modal-header">
+      <h2>Fusion Alert Details</h2>
+      <button class="modal-close" onclick="closeModal('fusion-details-modal')">&times;</button>
+    </div>
+    <div class="modal-body" style="max-height: 70vh; overflow-y: auto; padding: 20px;">
+      <div class="fusion-header" style="margin-bottom: 15px;">
+        <span class="tp-id" id="fd-id" style="font-weight: bold; margin-right: 15px;"></span>
+        <span class="tp-level" id="fd-level" style="padding: 2px 8px; border-radius: 4px; color: white;"></span>
+      </div>
+      <h3 id="fd-title" style="margin-bottom: 10px; color: #f0f4ff;"></h3>
+      <div style="color: #94a3b8; margin-bottom: 20px;" id="fd-sources"></div>
+      
+      <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+        <strong style="color: #00d4ff;">Confidence Score: <span id="fd-confidence"></span>%</strong>
+        <p id="fd-summary" style="margin-top: 10px; line-height: 1.5; color: #cbd5e1;"></p>
+      </div>
+
+      <div class="fusion-links" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <h4 style="color: #f0f4ff; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Related Evidence</h4>
+          <ul id="fd-evidence" style="list-style-type: disc; margin-left: 20px; color: #94a3b8;"></ul>
+        </div>
+        <div>
+          <h4 style="color: #f0f4ff; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Recommended Actions</h4>
+          <ul id="fd-actions" style="list-style-type: disc; margin-left: 20px; color: #94a3b8;"></ul>
+        </div>
+      </div>
+
+      <h4 style="color: #f0f4ff; margin-top: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Cross-Module Links</h4>
+      <div id="fd-cross-links" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px;">
+      </div>
+      
+    </div>
+    <div class="modal-footer" style="padding: 15px 20px; border-top: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: flex-end; gap: 10px;">
+      <button class="btn btn-sm btn-ghost" onclick="closeModal('fusion-details-modal')">Close</button>
+      <button class="btn btn-sm btn-danger" id="fd-escalate-btn" onclick="escalateCurrentFusion()">Escalate</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/scam-detector.js"></script>
+<script src="js/currency-scanner.js"></script>
+<script src="js/fraud-graph.js"></script>
+<script src="js/geo-intel.js"></script>
+<script src="js/citizen-shield.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="js/agent-bus.js"></script>
+<script src="js/intel-fusion.js"></script>
+<script src="js/predictive.js"></script>
+<script src="js/case-manager.js"></script>
+<script src="js/xai-engine.js"></script>
+<script src="js/v2-stubs.js"></script>
+<script src="js/copilot.js"></script>
+<script src="js/threat-engine.js"></script>
+<script src="js/admin-monitor.js"></script>
+</body>
+</html>

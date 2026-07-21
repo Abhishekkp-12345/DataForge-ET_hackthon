@@ -1,0 +1,482 @@
+/* ============================================================
+   DRISHTI v3.0 — Threat Engine & Officer Copilot Styles
+   ============================================================ */
+
+/* ---- Threat Engine Dashboard ---- */
+.threat-header {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.threat-score-card {
+  flex: 0 0 300px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.threat-score-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: var(--grad-danger);
+}
+.threat-score-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.threat-score-value {
+  font-size: 64px;
+  font-weight: 900;
+  font-family: 'JetBrains Mono', monospace;
+  background: var(--grad-danger);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.threat-trend {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.threat-queue-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.incident-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.incident-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-base);
+  border-left: 3px solid var(--accent-amber);
+  padding: 14px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all var(--transition-base);
+}
+.incident-item:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--border-accent);
+}
+.incident-item.critical {
+  border-left-color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.05);
+}
+.incident-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.incident-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.incident-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Officer Copilot ---- */
+.copilot-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  height: calc(100vh - var(--topbar-height) - 100px);
+}
+.copilot-chat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.chat-window {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  border-radius: var(--border-radius-sm);
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 14px 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+.msg-agent {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  color: var(--text-primary);
+  border-radius: 18px;
+  border-bottom-left-radius: 4px;
+}
+.msg-user {
+  align-self: flex-end;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-base);
+  color: var(--text-primary);
+  border-radius: 18px;
+  border-bottom-right-radius: 4px;
+}
+.chat-input-bar {
+  display: flex;
+  gap: 10px;
+}
+.chat-input-bar input {
+  flex: 1;
+}
+
+.copilot-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.quick-prompts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.quick-prompt-btn {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-base);
+  padding: 10px;
+  border-radius: var(--border-radius-sm);
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+.quick-prompt-btn:hover {
+  background: rgba(0, 212, 255, 0.1);
+  border-color: var(--border-accent);
+  color: var(--accent-cyan);
+}
+
+/* ══════════════════════════════════════════════════════
+   KAVACH CITIZEN SHIELD v3.0 — Complete Portal Styles
+   ══════════════════════════════════════════════════════ */
+
+/* ─── Layout ─── */
+.citizen-layout-v2 {
+  display: grid;
+  grid-template-columns: 7fr 3fr;
+  gap: 24px;
+  margin-top: 24px;
+}
+.citizen-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ─── Quick Action Cards ─── */
+.kavach-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.kavach-action-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 8px;
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255,255,255,0.05);
+  background: rgba(16, 27, 45, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+}
+.kavach-action-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background var(--transition-base);
+}
+.kavach-action-card:hover {
+  background: rgba(43, 140, 255, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  color: var(--text-primary);
+  border-color: rgba(43, 140, 255, 0.3);
+}
+.kavach-action-card:hover::before {
+  background: var(--grad-brand);
+}
+.kavach-action-card.kac-danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+.kavach-action-card.kac-danger:hover::before {
+  background: var(--grad-danger);
+}
+.kavach-action-card.kac-emergency:hover {
+  background: rgba(249, 115, 22, 0.1);
+  border-color: rgba(249, 115, 22, 0.4);
+}
+.kavach-action-card.kac-emergency:hover::before {
+  background: var(--grad-warning);
+}
+
+.kac-icon { font-size: 24px; line-height: 1; margin-bottom: 4px; }
+.kac-label { font-size: 13px; font-weight: 700; text-align: center; color: var(--text-primary); }
+.kac-sub { font-size: 10px; font-weight: 400; text-align: center; color: var(--text-muted); line-height: 1.2; }
+
+/* ─── Modern Unified Input Row ─── */
+.modern-chat-input-wrapper {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  margin: 12px;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-base);
+  border-radius: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.modern-icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all var(--transition-base);
+}
+.modern-icon-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.05);
+}
+.modern-icon-btn.recording {
+  color: var(--accent-red);
+  animation: pulse 1s infinite;
+}
+.modern-chat-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 4px 8px;
+  outline: none;
+}
+.modern-chat-input::placeholder {
+  color: var(--text-muted);
+}
+.modern-send-btn {
+  background: var(--text-primary);
+  color: var(--bg-deep);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+.modern-send-btn:hover {
+  background: var(--accent-cyan);
+  color: #fff;
+}
+
+/* ─── File Preview ─── */
+.kavach-file-preview {
+  margin: 0 0 4px 0;
+  padding: 12px;
+  border: 1px dashed var(--border-accent);
+  border-radius: var(--border-radius-sm);
+  background: rgba(0,212,255,0.03);
+  animation: fadeIn 0.3s ease;
+}
+.kfp-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ─── AI Analysis Panel ─── */
+.kavach-analysis-panel {
+  animation: fadeIn 0.4s ease;
+}
+.kap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.kap-title { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+.kap-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: var(--accent-red);
+  color: #fff;
+}
+
+/* Progress Steps */
+.kap-progress {
+  display: flex;
+  gap: 0;
+  margin-bottom: 16px;
+  background: var(--bg-surface);
+  border-radius: var(--border-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-base);
+}
+.kap-step {
+  flex: 1;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 8px 4px;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border-base);
+  transition: all 0.5s ease;
+  position: relative;
+}
+.kap-step:last-child { border-right: none; }
+.kap-step.active {
+  background: rgba(0,212,255,0.12);
+  color: var(--accent-cyan);
+}
+.kap-step.completed {
+  background: rgba(16,185,129,0.10);
+  color: var(--accent-green);
+}
+
+/* Analysis Grid */
+.kap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kap-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  border-radius: var(--border-radius-sm);
+  padding: 10px;
+}
+.kap-lbl { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.kap-val { font-size: 13px; font-weight: 700; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; }
+.kap-reasoning-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-base);
+  border-radius: var(--border-radius-sm);
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.kap-downloads {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ─── Escalate / Complaint Form ─── */
+.kavach-escalate-form {
+  animation: fadeIn 0.4s ease;
+}
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+/* Complaint Result */
+.kavach-complaint-result {
+  text-align: center;
+  padding: 20px;
+  border: 1px solid rgba(16,185,129,0.3);
+  border-radius: var(--border-radius-sm);
+  background: rgba(16,185,129,0.06);
+  margin-top: 16px;
+  animation: fadeIn 0.4s ease;
+}
+.kcr-icon { font-size: 32px; margin-bottom: 8px; }
+.kcr-id { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 800; color: var(--accent-green); margin-bottom: 8px; }
+.kcr-msg { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+/* ─── My Complaints list items ─── */
+.status-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; }
+.status-pending  { background: rgba(245,158,11,0.15); color: var(--accent-amber); }
+.status-reviewed { background: rgba(0,212,255,0.15); color: var(--accent-cyan); }
+.status-escalated { background: rgba(239,68,68,0.15); color: var(--accent-red); }
+.status-closed   { background: rgba(16,185,129,0.15); color: var(--accent-green); }
+
+/* ─── Responsive Adjustments ─── */
+@media (max-width: 1024px) {
+  .citizen-layout-v2 { grid-template-columns: 1fr; }
+  .kavach-quick-actions { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .citizen-bottom-row-v4 { grid-template-columns: 1fr; }
+  .report-options { grid-template-columns: 1fr 1fr; }
+  .copilot-layout { grid-template-columns: 1fr; height: auto; }
+  .graph-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .kavach-quick-actions { grid-template-columns: repeat(2, 1fr); }
+  .threat-header { flex-direction: column; }
+  .geo-layout { grid-template-columns: 1fr; }
+  .arch-content { grid-template-columns: 1fr; }
+  .kap-grid { grid-template-columns: 1fr 1fr; }
+  .report-options { grid-template-columns: 1fr; }
+}
+
+.citizen-bottom-row-v4 {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
+}
