@@ -30,6 +30,8 @@ window.handleLogin = async function(e) {
       localStorage.setItem('drishti_user', JSON.stringify(data.user));
       applyRBAC(data.user.role);
       document.getElementById('login-overlay').style.display = 'none';
+      const landing = document.getElementById('landing-page');
+      if (landing) landing.style.display = 'none';
       errorEl.style.display = 'none';
     } else {
       errorEl.textContent = data.message || 'Authentication failed';
@@ -41,6 +43,52 @@ window.handleLogin = async function(e) {
   } finally {
     btn.textContent = originalText;
     btn.disabled = false;
+  }
+};
+
+window.openLoginModal = function(email, password) {
+  if (email) {
+    const emailEl = document.getElementById('login-email');
+    const passEl = document.getElementById('login-password');
+    if (emailEl) emailEl.value = email;
+    if (passEl) passEl.value = password || '1234';
+  }
+  const overlay = document.getElementById('login-overlay');
+  if (overlay) overlay.style.display = 'flex';
+};
+
+window.closeLoginModal = function() {
+  const overlay = document.getElementById('login-overlay');
+  if (overlay) overlay.style.display = 'none';
+};
+
+window.enterGuestPlatform = function() {
+  const landing = document.getElementById('landing-page');
+  const overlay = document.getElementById('login-overlay');
+  if (landing) landing.style.display = 'none';
+  if (overlay) overlay.style.display = 'none';
+  applyRBAC('Administrator');
+};
+
+window.showLandingPage = function() {
+  const landing = document.getElementById('landing-page');
+  const overlay = document.getElementById('login-overlay');
+  if (landing) landing.style.display = 'block';
+  if (overlay) overlay.style.display = 'none';
+};
+
+window.quickRoleLogin = function(email, password) {
+  const emailEl = document.getElementById('login-email');
+  const passEl = document.getElementById('login-password');
+  if (emailEl) emailEl.value = email;
+  if (passEl) passEl.value = password || '1234';
+  
+  window.openLoginModal();
+  
+  const form = document.getElementById('login-form');
+  if (form) {
+    const event = new Event('submit', { cancelable: true, bubbles: true });
+    form.dispatchEvent(event);
   }
 };
 
@@ -96,9 +144,11 @@ function applyRBAC(role) {
 async function checkAuth() {
   const token = localStorage.getItem('drishti_token');
   const overlay = document.getElementById('login-overlay');
+  const landing = document.getElementById('landing-page');
   
   if (!token) {
-    if (overlay) overlay.style.display = 'flex';
+    if (landing) landing.style.display = 'block';
+    if (overlay) overlay.style.display = 'none';
     return;
   }
   
@@ -111,18 +161,15 @@ async function checkAuth() {
       localStorage.setItem('drishti_user', JSON.stringify(data.user));
       applyRBAC(data.user.role);
       if (overlay) overlay.style.display = 'none';
+      if (landing) landing.style.display = 'none';
     } else {
       localStorage.removeItem('drishti_token');
-      if (overlay) overlay.style.display = 'flex';
+      if (landing) landing.style.display = 'block';
+      if (overlay) overlay.style.display = 'none';
     }
   } catch (err) {
-    // API down, fallback to login overlay with professional error
-    const errorEl = document.getElementById('login-error');
-    if (errorEl) {
-      errorEl.textContent = 'Service Unavailable: Unable to connect to DRISHTI Backend.';
-      errorEl.style.display = 'block';
-    }
-    if (overlay) overlay.style.display = 'flex';
+    if (landing) landing.style.display = 'block';
+    if (overlay) overlay.style.display = 'none';
   }
 }
 

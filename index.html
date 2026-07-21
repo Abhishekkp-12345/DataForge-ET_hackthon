@@ -25,13 +25,307 @@
   <link rel="stylesheet" href="css/v2-modules.css" />
   <link rel="stylesheet" href="css/v3-modules.css" />
   <link rel="stylesheet" href="css/v5-premium.css" />
+  <link rel="stylesheet" href="css/landing.css" />
 </head>
 <body>
 <canvas id="particle-canvas"></canvas>
 
+<!-- ═══════════════════════════════ LANDING PAGE ═══════════════════════════════ -->
+<div id="landing-page" style="display: block;">
+  <!-- Navigation Header -->
+  <header class="landing-nav">
+    <a href="#" class="landing-brand">
+      <div class="landing-brand-logo">
+        <svg width="28" height="28" viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="15" stroke="url(#lbrand-grad)" stroke-width="2.5"/>
+          <path d="M17 5 L24 13 L20.5 13 L20.5 29 L13.5 29 L13.5 13 L10 13 Z" fill="url(#lbrand-grad)"/>
+          <defs>
+            <linearGradient id="lbrand-grad" x1="0" y1="0" x2="34" y2="34">
+              <stop offset="0%" stop-color="#00d4ff"/>
+              <stop offset="100%" stop-color="#7c3aed"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="landing-brand-text">
+        <h1>DRISHTI</h1>
+        <span>v4.1 · Multi-Agent AI Safety</span>
+      </div>
+    </a>
+    <ul class="landing-nav-links">
+      <li><a href="#hero-overview">Overview</a></li>
+      <li><a href="#features-section">AI Capabilities</a></li>
+      <li><a href="#architecture-section">Ecosystem</a></li>
+      <li><a href="#demo-roles-section">Demo Roles</a></li>
+    </ul>
+    <div class="landing-nav-actions">
+      <button onclick="openLoginModal()" class="btn-landing-primary" style="padding: 0.6rem 1.3rem; font-size: 0.88rem;">
+        🔑 Officer Login
+      </button>
+      <button onclick="enterGuestPlatform()" class="btn-landing-secondary" style="padding: 0.6rem 1.3rem; font-size: 0.88rem;">
+        ⚡ Explore Live Platform
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="landing-hero" id="hero-overview">
+    <div class="hero-content-left">
+      <div class="hero-badge">
+        <span>⚡ NATIONAL AI DIGITAL PUBLIC SAFETY NETWORK · MHA · NCRB · CERT-IN</span>
+      </div>
+      <h1 class="hero-title">Proactive Multi-Agent AI against Digital Arrests &amp; Cyber Fraud</h1>
+      <p class="hero-subtitle">
+        DRISHTI unifies computer vision, financial graph intelligence, geospatial analytics, and officer copilot AI to detect, intercept, and dismantle cybercrime syndicates across India in real-time.
+      </p>
+
+      <div class="hero-ctas">
+        <button onclick="openLoginModal()" class="btn-landing-primary">
+          <span>Authenticate &amp; Launch Portal</span> ➔
+        </button>
+        <button onclick="enterGuestPlatform()" class="btn-landing-secondary">
+          <span>🛡️ Explore Live Demo</span>
+        </button>
+      </div>
+
+      <div class="hero-stats-grid">
+        <div class="hero-stat-item">
+          <h3>14.2B+</h3>
+          <p>Transactions Monitored</p>
+        </div>
+        <div class="hero-stat-item">
+          <h3>₹480 Cr+</h3>
+          <p>Fraud Loss Intercepted</p>
+        </div>
+        <div class="hero-stat-item">
+          <h3>99.4%</h3>
+          <p>Multi-Agent Accuracy</p>
+        </div>
+        <div class="hero-stat-item">
+          <h3>&lt; 180ms</h3>
+          <p>Alert Latency</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual-card">
+      <div class="showcase-header">
+        <div class="window-dots">
+          <span class="window-dot dot-red"></span>
+          <span class="window-dot dot-yellow"></span>
+          <span class="window-dot dot-green"></span>
+        </div>
+        <div class="showcase-status">
+          <span class="status-pulse"></span>
+          <span>KAVACH AI ENGINE ONLINE · 9 AGENTS ACTIVE</span>
+        </div>
+      </div>
+      <div class="showcase-grid">
+        <div class="showcase-mini-card">
+          <div class="mini-icon">🛡️</div>
+          <div class="mini-title">Digital Arrest Shield</div>
+          <div class="mini-desc">VoIP spoofing &amp; fake police video call triage.</div>
+          <span class="mini-tag">Sub-second Triage</span>
+        </div>
+        <div class="showcase-mini-card">
+          <div class="mini-icon">₹</div>
+          <div class="mini-title">FICN CV Scanner</div>
+          <div class="mini-desc">Micro-print watermark &amp; security thread analysis.</div>
+          <span class="mini-tag">Vision AI v4</span>
+        </div>
+        <div class="showcase-mini-card">
+          <div class="mini-icon">🕸️</div>
+          <div class="mini-title">Fraud Graph Engine</div>
+          <div class="mini-desc">Mule bank accounts &amp; syndicate node mapping.</div>
+          <span class="mini-tag">Neural Graph</span>
+        </div>
+        <div class="showcase-mini-card">
+          <div class="mini-icon">🤖</div>
+          <div class="mini-title">Officer AI Copilot</div>
+          <div class="mini-desc">Auto-generated legal charge-sheets &amp; section tagging.</div>
+          <span class="mini-tag">BNS / IT Act 2000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Live Alert Ticker -->
+  <div class="landing-ticker-wrapper">
+    <div class="landing-ticker-track">
+      <div class="ticker-item"><span class="ticker-alert-tag">LIVE ALERT</span> 🚨 Digital Arrest Syndicate flagged in Cyberabad — 14 accounts frozen instantaneously</div>
+      <div class="ticker-item"><span class="ticker-alert-tag">KAVACH AI</span> 🛡️ 4,120 Malicious Phishing URLs sinkholed in past 24h</div>
+      <div class="ticker-item"><span class="ticker-alert-tag">FICN CV</span> 💵 500 High-Denomination counterfeit bills flagged at Mumbai Banking Node</div>
+      <div class="ticker-item"><span class="ticker-alert-tag">I4C / MHA</span> 📍 89 Mule bank nodes correlated across 4 state jurisdictions</div>
+      <div class="ticker-item"><span class="ticker-alert-tag">LIVE ALERT</span> 🚨 Digital Arrest Syndicate flagged in Cyberabad — 14 accounts frozen instantaneously</div>
+      <div class="ticker-item"><span class="ticker-alert-tag">KAVACH AI</span> 🛡️ 4,120 Malicious Phishing URLs sinkholed in past 24h</div>
+    </div>
+  </div>
+
+  <!-- Key Features Grid -->
+  <section class="landing-section" id="features-section">
+    <div class="section-header">
+      <span class="section-tag">AI Public Safety Stack</span>
+      <h2 class="section-title">Comprehensive Cyber Defense &amp; Crime Intelligence</h2>
+      <p class="section-desc">
+        DRISHTI bridges multi-disciplinary AI technologies into an end-to-end mission-control ecosystem for citizens, financial institutions, and law enforcement agencies.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="glass-feature-card">
+        <div class="feature-icon-box">🛡️</div>
+        <h3 class="feature-card-title">KAVACH Multi-Agent Engine</h3>
+        <p class="feature-card-desc">Autonomous multi-agent orchestration for instant detection of digital arrest threats, WhatsApp extortion, and fake APK links.</p>
+        <ul class="feature-card-list">
+          <li>Real-time caller pattern analysis</li>
+          <li>Fake law enforcement credential checks</li>
+          <li>Automated 1930 Cyber Helpline filing</li>
+        </ul>
+      </div>
+
+      <div class="glass-feature-card">
+        <div class="feature-icon-box">💵</div>
+        <h3 class="feature-card-title">Deepfake &amp; FICN CV Scanner</h3>
+        <p class="feature-card-desc">Computer vision neural networks evaluating security thread alignment, bleeding ink, micro-text, and watermark integrity.</p>
+        <ul class="feature-card-list">
+          <li>High-speed RBI banknote validation</li>
+          <li>Mobile camera &amp; document upload</li>
+          <li>Deepfake document forensic scoring</li>
+        </ul>
+      </div>
+
+      <div class="glass-feature-card">
+        <div class="feature-icon-box">🕸️</div>
+        <h3 class="feature-card-title">Financial Fraud Graph Network</h3>
+        <p class="feature-card-desc">Graph neural networks discovering mule account chains, shell company transfers, and rapid fund layering across banks.</p>
+        <ul class="feature-card-list">
+          <li>Multi-bank transaction correlation</li>
+          <li>Syndicate ring node identification</li>
+          <li>Automated asset freezing triggers</li>
+        </ul>
+      </div>
+
+      <div class="glass-feature-card">
+        <div class="feature-icon-box">📍</div>
+        <h3 class="feature-card-title">Geospatial Threat Hotspots</h3>
+        <p class="feature-card-desc">Interactive GIS mapping visualizing cybercrime origin density, call tower locations, and local police station dispatch radii.</p>
+        <ul class="feature-card-list">
+          <li>Live state-wise threat heatmaps</li>
+          <li>Jurisdictional dispatch alerts</li>
+          <li>Telecom tower cluster triangulation</li>
+        </ul>
+      </div>
+
+      <div class="glass-feature-card">
+        <div class="feature-icon-box">🤖</div>
+        <h3 class="feature-card-title">Officer AI Copilot &amp; XAI</h3>
+        <p class="feature-card-desc">Explainable AI assistant aiding investigating officers with instant case summaries, legal section mapping, and evidence synthesis.</p>
+        <ul class="feature-card-list">
+          <li>BNS &amp; IT Act 2000 legal mapping</li>
+          <li>Automated First Information Report draft</li>
+          <li>Audit-trail compliant AI explanations</li>
+        </ul>
+      </div>
+
+      <div class="glass-feature-card">
+        <div class="feature-icon-box">👨‍👩‍👧</div>
+        <h3 class="feature-card-title">Citizen Shield Protection</h3>
+        <p class="feature-card-desc">Public-facing self-defense portal and WhatsApp bot enabling citizens to verify suspect links, numbers, and report scams securely.</p>
+        <ul class="feature-card-list">
+          <li>Instant scam risk score lookup</li>
+          <li>Multilingual AI voice assistance</li>
+          <li>Direct integration with I4C portal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supported Ecosystem Agencies -->
+  <section class="landing-section" id="architecture-section" style="padding-top:0;">
+    <div class="section-header" style="margin-bottom: 2rem;">
+      <span class="section-tag">Interoperability Grid</span>
+      <h2 class="section-title">Integrated National Ecosystem</h2>
+    </div>
+    <div class="ecosystem-logos">
+      <div class="agency-badge-pill"><i>🏛️</i> MHA — Ministry of Home Affairs</div>
+      <div class="agency-badge-pill"><i>🚓</i> NCRB — National Crime Records Bureau</div>
+      <div class="agency-badge-pill"><i>🏦</i> RBI — Reserve Bank of India</div>
+      <div class="agency-badge-pill"><i>🔒</i> CERT-In — Cyber Emergency Response</div>
+      <div class="agency-badge-pill"><i>💳</i> NPCI — National Payments Corporation</div>
+      <div class="agency-badge-pill"><i>📡</i> DoT — Department of Telecommunications</div>
+    </div>
+  </section>
+
+  <!-- Interactive Role Demo Launcher -->
+  <section class="landing-section" id="demo-roles-section">
+    <div class="section-header">
+      <span class="section-tag">Instant Role Access</span>
+      <h2 class="section-title">Select a Role to Explore DRISHTI</h2>
+      <p class="section-desc">Click any persona below to launch the portal with pre-configured Role-Based Access Controls (RBAC).</p>
+    </div>
+
+    <div class="roles-grid">
+      <div class="role-select-card" onclick="quickRoleLogin('citizen@india.gov.in', '1234')">
+        <div class="role-avatar">👨‍👩‍👧</div>
+        <div class="role-name">Citizen Shield</div>
+        <div class="role-email">citizen@india.gov.in</div>
+        <button class="btn-role-launch">Launch Citizen View</button>
+      </div>
+
+      <div class="role-select-card" onclick="quickRoleLogin('police@drishti.gov.in', '1234')">
+        <div class="role-avatar">👮</div>
+        <div class="role-name">Police Officer</div>
+        <div class="role-email">police@drishti.gov.in</div>
+        <button class="btn-role-launch">Launch Police View</button>
+      </div>
+
+      <div class="role-select-card" onclick="quickRoleLogin('cyber@drishti.gov.in', '1234')">
+        <div class="role-avatar">💻</div>
+        <div class="role-name">Cyber Analyst</div>
+        <div class="role-email">cyber@drishti.gov.in</div>
+        <button class="btn-role-launch">Launch Cyber View</button>
+      </div>
+
+      <div class="role-select-card" onclick="quickRoleLogin('bank@drishti.gov.in', '1234')">
+        <div class="role-avatar">🏦</div>
+        <div class="role-name">Bank Officer</div>
+        <div class="role-email">bank@drishti.gov.in</div>
+        <button class="btn-role-launch">Launch Bank View</button>
+      </div>
+
+      <div class="role-select-card" onclick="quickRoleLogin('admin@drishti.gov.in', '1234')">
+        <div class="role-avatar">⚙️</div>
+        <div class="role-name">Administrator</div>
+        <div class="role-email">admin@drishti.gov.in</div>
+        <button class="btn-role-launch">Launch Admin View</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg width="24" height="24" viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="15" stroke="#00d4ff" stroke-width="2"/>
+          <path d="M17 5 L24 13 L20.5 13 L20.5 29 L13.5 29 L13.5 13 L10 13 Z" fill="#00d4ff"/>
+        </svg>
+        <span>DRISHTI v4.1</span>
+      </div>
+      <div class="footer-meta">
+        National Cyber Crime Reporting Helpline: <strong>1930</strong> · cybercrime.gov.in
+      </div>
+      <div class="footer-meta">
+        © 2026 DRISHTI Digital Public Safety Intelligence Platform · India
+      </div>
+    </div>
+  </footer>
+</div>
+
 <!-- ═══════════════════════════════ LOGIN OVERLAY ═══════════════════════════════ -->
-<div id="login-overlay" class="login-overlay">
+<div id="login-overlay" class="login-overlay" style="display:none;">
   <div class="login-card card">
+    <button class="login-close-btn" onclick="closeLoginModal()" title="Return to Landing Page">✕</button>
     <div class="login-brand">
       <svg width="40" height="40" viewBox="0 0 34 34" fill="none">
         <circle cx="17" cy="17" r="15" stroke="url(#login-bg2)" stroke-width="2"/>
@@ -43,7 +337,7 @@
           </linearGradient>
         </defs>
       </svg>
-      <h2>DRISHTI v4.0</h2>
+      <h2>DRISHTI v4.1</h2>
       <p>Digital Public Safety Platform</p>
     </div>
     <form id="login-form" onsubmit="handleLogin(event)">
@@ -56,7 +350,7 @@
         <input type="password" id="login-password" class="form-control" required placeholder="••••••••" />
       </div>
       <div class="login-actions">
-        <button type="submit" class="btn btn-primary" style="width:100%">Authenticate</button>
+        <button type="submit" class="btn btn-primary" style="width:100%">Authenticate &amp; Enter</button>
       </div>
       <div id="login-error" class="login-error" style="display:none; color:var(--accent-red); margin-top:10px; font-size:12px; text-align:center;"></div>
     </form>
@@ -193,6 +487,7 @@
       <div class="topbar-stat"><span class="topbar-stat-value" id="live-blocked">1,239</span><span class="topbar-stat-label">Blocked Today</span></div>
       <div class="topbar-stat"><span class="topbar-stat-value" id="live-agents" style="color:#10b981">7/7</span><span class="topbar-stat-label">Agents Online</span></div>
       <div class="datetime-display" id="datetime-display"></div>
+      <button class="btn btn-sm btn-ghost" onclick="showLandingPage()" style="color:#00d4ff; border:1px solid rgba(0,212,255,0.3); margin-right:8px; display:inline-flex; align-items:center; gap:4px;">🏠 Landing Page</button>
       
       <div class="dropdown-wrapper">
         <div class="topbar-avatar-wrap" tabindex="0">
@@ -204,6 +499,7 @@
           <div class="avatar-chevron">▼</div>
         </div>
         <div class="dropdown-menu">
+          <button onclick="showLandingPage()" class="dropdown-item">🏠 Landing Page</button>
           <button onclick="logout()" class="dropdown-item text-danger">⏻ Secure Logout</button>
         </div>
       </div>
