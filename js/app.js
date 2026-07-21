@@ -458,3 +458,28 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(rotateTicker, 6000);
   setTimeout(subscribeAgentUpdates, 500);
 });
+
+// ── Theme Management ──
+window.toggleTheme = function() {
+  const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  window.setTheme(newTheme);
+};
+
+window.setTheme = function(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  localStorage.setItem('drishti_theme', theme);
+  
+  const landingBtn = document.getElementById('landing-theme-toggle');
+  const topbarBtn = document.getElementById('topbar-theme-toggle');
+  const iconText = theme === 'light' ? '☀️ Light' : '🌙 Dark';
+  
+  if (landingBtn) landingBtn.innerHTML = iconText;
+  if (topbarBtn) topbarBtn.innerHTML = iconText;
+};
+
+// Initialize theme immediately
+(function initTheme() {
+  const savedTheme = localStorage.getItem('drishti_theme') || 'dark';
+  window.setTheme(savedTheme);
+})();

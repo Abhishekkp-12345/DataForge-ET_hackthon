@@ -59,6 +59,7 @@
       <li><a href="#demo-roles-section">Demo Roles</a></li>
     </ul>
     <div class="landing-nav-actions">
+      <button onclick="toggleTheme()" id="landing-theme-toggle" class="theme-toggle-btn" title="Toggle Light/Dark Theme">🌙 Dark</button>
       <button onclick="openLoginModal()" class="btn-landing-primary" style="padding: 0.6rem 1.3rem; font-size: 0.88rem;">
         🔑 Officer Login
       </button>
@@ -487,6 +488,7 @@
       <div class="topbar-stat"><span class="topbar-stat-value" id="live-blocked">1,239</span><span class="topbar-stat-label">Blocked Today</span></div>
       <div class="topbar-stat"><span class="topbar-stat-value" id="live-agents" style="color:#10b981">7/7</span><span class="topbar-stat-label">Agents Online</span></div>
       <div class="datetime-display" id="datetime-display"></div>
+      <button onclick="toggleTheme()" id="topbar-theme-toggle" class="theme-toggle-btn" style="margin-right:8px;" title="Toggle Light/Dark Theme">🌙 Dark</button>
       <button class="btn btn-sm btn-ghost" onclick="showLandingPage()" style="color:#00d4ff; border:1px solid rgba(0,212,255,0.3); margin-right:8px; display:inline-flex; align-items:center; gap:4px;">🏠 Landing Page</button>
       
       <div class="dropdown-wrapper">
